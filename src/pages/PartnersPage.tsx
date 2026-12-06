@@ -1,0 +1,391 @@
+import { useState, type FormEvent } from 'react';
+import {
+  Briefcase,
+  Compass,
+  Cpu,
+  FlaskConical,
+  Globe,
+  Landmark,
+  Sprout,
+  type LucideIcon,
+} from 'lucide-react';
+import { MEDIA_ASSETS } from '../data/media';
+import { PRIMARY_CTAS, type RouteId } from '../data/navigation';
+import { Button } from '../components/ui/Button';
+import { Card } from '../components/ui/Card';
+import {
+  FormField,
+  FormStatusBanner,
+  SelectInput,
+  TextArea,
+  TextInput,
+} from '../components/ui/FormControls';
+import { ImageOverlay } from '../components/ui/ImageOverlay';
+import { ScrollReveal } from '../components/ui/ScrollReveal';
+import { SectionHeader } from '../components/ui/SectionHeader';
+import type { ContactPrefill } from './HomePage';
+
+export interface PartnersPageProps {
+  onNavigate: (route: RouteId, prefill?: ContactPrefill) => void;
+}
+
+interface PartnershipAreaItem {
+  id: string;
+  title: string;
+  icon: LucideIcon;
+}
+
+const PARTNERSHIP_AREAS: PartnershipAreaItem[] = [
+  {
+    id: 'project-implementation',
+    title: 'Project implementation',
+    icon: Briefcase,
+  },
+  {
+    id: 'technical-expertise',
+    title: 'Technical expertise',
+    icon: Compass,
+  },
+  {
+    id: 'research-and-innovation',
+    title: 'Research and innovation',
+    icon: FlaskConical,
+  },
+  {
+    id: 'digital-systems',
+    title: 'Digital systems',
+    icon: Cpu,
+  },
+  {
+    id: 'finance-and-investment',
+    title: 'Finance and investment',
+    icon: Landmark,
+  },
+  {
+    id: 'market-access',
+    title: 'Market access',
+    icon: Globe,
+  },
+  {
+    id: 'community-enterprise',
+    title: 'Community enterprise',
+    icon: Sprout,
+  },
+];
+
+const PARTNER_TYPES = [
+  'Public institutions',
+  'Businesses',
+  'Development organisations',
+  'Universities',
+  'Research institutions',
+  'Technical experts',
+  'Technology providers',
+  'Farmer organisations',
+  'Community enterprises',
+] as const;
+
+export function PartnersPage({ onNavigate }: PartnersPageProps) {
+  const [name, setName] = useState('');
+  const [organisation, setOrganisation] = useState('');
+  const [partnershipType, setPartnershipType] = useState('');
+  const [message, setMessage] = useState('');
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitted, setSubmitted] = useState(false);
+
+  const scrollToPartnerForm = () => {
+    const formSection = document.getElementById('partner-enquiry');
+    if (formSection) {
+      formSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const nextErrors: Record<string, string> = {};
+
+    if (!name.trim()) {
+      nextErrors.name = 'Please enter your name.';
+    }
+    if (!organisation.trim()) {
+      nextErrors.organisation = 'Please enter your organisation name.';
+    }
+    if (!partnershipType) {
+      nextErrors.partnershipType = 'Please select a partnership type.';
+    }
+    if (message.trim().length < 15) {
+      nextErrors.message =
+        'Please include a short note on your proposed collaboration (at least 15 characters).';
+    }
+
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length === 0) {
+      setSubmitted(true);
+    } else {
+      setSubmitted(false);
+    }
+  };
+
+  const handleReset = () => {
+    setName('');
+    setOrganisation('');
+    setPartnershipType('');
+    setMessage('');
+    setErrors({});
+    setSubmitted(false);
+  };
+
+  const headerMedia = MEDIA_ASSETS.DJI_0188;
+
+  return (
+    <div>
+      {/* 1. Header Image, Editorial Intro & Primary CTAs */}
+      <section aria-label="Partnerships">
+        <ImageOverlay
+          imageSrc={headerMedia.src}
+          imageAlt={headerMedia.alt}
+          imageWidth={headerMedia.width}
+          imageHeight={headerMedia.height}
+          scrim="left"
+          rounded={false}
+          noPadding
+          priority
+          minHeightClass="min-h-[420px] md:min-h-[500px]"
+        >
+          <div className="eco-container flex flex-1 flex-col justify-end py-12 sm:py-16 lg:py-20">
+            <div className="flex max-w-3xl flex-col gap-6">
+              <h1 className="type-display text-canvas">
+                Better outcomes through the right partnerships.
+              </h1>
+              <p className="type-lead text-canvas/90">
+                EcoStawi works with clients and specialist partners to bring the
+                right expertise, technology and local knowledge to each
+                assignment. We welcome collaboration with public institutions,
+                businesses, development organisations, universities, research
+                institutions, technical experts, technology providers, farmer
+                organisations and community enterprises.
+              </p>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <Button variant="on-dark" size="lg" onClick={scrollToPartnerForm}>
+                  {PRIMARY_CTAS.partnerWithUs}
+                </Button>
+                <Button
+                  variant="on-dark-secondary"
+                  size="lg"
+                  onClick={() =>
+                    onNavigate('contact', {
+                      enquiryIntent: PRIMARY_CTAS.requestConsultation,
+                    })
+                  }
+                >
+                  {PRIMARY_CTAS.requestConsultation}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </ImageOverlay>
+      </section>
+
+      {/* 2. Seven Partnership Areas (Icon Cards) */}
+      <section className="eco-section-md border-b border-border-hairline bg-surface">
+        <div className="eco-container flex flex-col gap-10">
+          <SectionHeader title="Partnership areas" divider />
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
+            {PARTNERSHIP_AREAS.map((area, index) => {
+              const Icon = area.icon;
+              const colSpan = index < 4 ? 'lg:col-span-3' : 'lg:col-span-4';
+
+              return (
+                <ScrollReveal
+                  key={area.id}
+                  delay={index * 0.04}
+                  className={colSpan}
+                >
+                  <Card
+                    tone="muted"
+                    className="flex h-full flex-col justify-between gap-6 p-6 sm:p-7"
+                  >
+                    <div
+                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-border-hairline bg-surface text-forest-900"
+                      aria-hidden="true"
+                    >
+                      <Icon className="h-5 w-5 stroke-[1.75]" />
+                    </div>
+                    <h2 className="type-h3 text-ink-900">{area.title}</h2>
+                  </Card>
+                </ScrollReveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Who We Work With List */}
+      <section className="eco-section-md border-b border-border-hairline bg-surface-muted">
+        <div className="eco-container flex flex-col gap-10">
+          <SectionHeader title="Who we work with" divider />
+
+          <ScrollReveal>
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {PARTNER_TYPES.map((partnerType, index) => (
+                <li
+                  key={partnerType}
+                  className="flex items-baseline gap-4 rounded-xl border border-border-hairline bg-surface px-6 py-5"
+                >
+                  <span
+                    className="font-mono text-xs font-medium tabular-nums text-terracotta-700"
+                    aria-hidden="true"
+                  >
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="type-h4 text-ink-900">{partnerType}</span>
+                </li>
+              ))}
+            </ul>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* 4. Short Partner Enquiry Form */}
+      <section id="partner-enquiry" className="eco-section-md bg-canvas">
+        <div className="eco-container">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <div className="flex flex-col gap-6 lg:col-span-5">
+              <SectionHeader
+                title={PRIMARY_CTAS.partnerWithUs}
+                lead="EcoStawi works with clients and specialist partners to bring the right expertise, technology and local knowledge to each assignment."
+              />
+              <div className="border-t border-border-hairline pt-6">
+                <Button
+                  variant="secondary"
+                  size="md"
+                  onClick={() =>
+                    onNavigate('contact', {
+                      enquiryIntent: PRIMARY_CTAS.requestConsultation,
+                    })
+                  }
+                >
+                  {PRIMARY_CTAS.requestConsultation}
+                </Button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <Card tone="surface">
+                <form
+                  noValidate
+                  onSubmit={handleSubmit}
+                  className="flex flex-col gap-5"
+                >
+                  {submitted && (
+                    <FormStatusBanner
+                      status="success"
+                      title="Partnership enquiry received"
+                      message="Thank you. Your partnership details have been recorded."
+                    />
+                  )}
+
+                  {Object.keys(errors).length > 0 && !submitted && (
+                    <FormStatusBanner
+                      status="error"
+                      title="Please review the highlighted fields"
+                      message="Required fields show inline guidance below."
+                    />
+                  )}
+
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <FormField
+                      id="partner-name"
+                      label="Name"
+                      required
+                      error={errors.name}
+                    >
+                      <TextInput
+                        id="partner-name"
+                        type="text"
+                        placeholder="Your name"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        hasError={Boolean(errors.name)}
+                      />
+                    </FormField>
+
+                    <FormField
+                      id="partner-org"
+                      label="Organisation"
+                      required
+                      error={errors.organisation}
+                    >
+                      <TextInput
+                        id="partner-org"
+                        type="text"
+                        placeholder="Institution, company, or group"
+                        value={organisation}
+                        onChange={(e) => setOrganisation(e.target.value)}
+                        hasError={Boolean(errors.organisation)}
+                      />
+                    </FormField>
+                  </div>
+
+                  <FormField
+                    id="partner-type"
+                    label="Partnership type"
+                    required
+                    error={errors.partnershipType}
+                  >
+                    <SelectInput
+                      id="partner-type"
+                      value={partnershipType}
+                      onChange={(e) => setPartnershipType(e.target.value)}
+                      hasError={Boolean(errors.partnershipType)}
+                    >
+                      <option value="">Select partnership area</option>
+                      {PARTNERSHIP_AREAS.map((area) => (
+                        <option key={area.id} value={area.id}>
+                          {area.title}
+                        </option>
+                      ))}
+                    </SelectInput>
+                  </FormField>
+
+                  <FormField
+                    id="partner-message"
+                    label="Message"
+                    required
+                    error={errors.message}
+                  >
+                    <TextArea
+                      id="partner-message"
+                      rows={4}
+                      placeholder="Outline your area of collaboration or expertise"
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      hasError={Boolean(errors.message)}
+                    />
+                  </FormField>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <Button type="submit" variant="primary" size="md">
+                      {PRIMARY_CTAS.partnerWithUs}
+                    </Button>
+                    {submitted && (
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        size="md"
+                        onClick={handleReset}
+                      >
+                        Submit Another Enquiry
+                      </Button>
+                    )}
+                  </div>
+                </form>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
