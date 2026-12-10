@@ -7,6 +7,7 @@ import {
   SERVICE_ITEMS,
   type RouteId,
 } from '../../data/navigation';
+import { BrandLogo } from '../ui/BrandLogo';
 import { Button } from '../ui/Button';
 
 export interface HeaderProps {
@@ -67,16 +68,17 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-border-hairline bg-canvas/95 backdrop-blur-md">
       <div className="eco-container flex h-[68px] items-center justify-between gap-4 lg:gap-8">
-        {/* Zone 1: Single-line Wordmark */}
+        {/* Zone 1: Brand Logo */}
         <a
           href={getPathFromRoute('home')}
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick('home');
           }}
-          className="font-serif text-2xl font-medium tracking-tight text-forest-900 whitespace-nowrap shrink-0"
+          aria-label="EcoStawi home"
+          className="inline-flex items-center shrink-0 rounded-md focus-visible:outline-offset-4"
         >
-          EcoStawi
+          <BrandLogo className="h-11 sm:h-12" priority />
         </a>
 
         {/* Zone 2: Desktop Single-Line Navigation */}

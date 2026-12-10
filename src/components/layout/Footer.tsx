@@ -4,6 +4,7 @@ import {
   SERVICE_ITEMS,
   type RouteId,
 } from '../../data/navigation';
+import { BrandLogo } from '../ui/BrandLogo';
 import { Button, TextLink } from '../ui/Button';
 
 export interface FooterProps {
@@ -87,9 +88,10 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                 e.preventDefault();
                 handleNav('home');
               }}
-              className="font-serif text-2xl font-medium tracking-tight text-canvas w-fit focus-visible:outline-amber-100"
+              aria-label="EcoStawi home"
+              className="inline-flex w-fit items-center rounded-lg bg-canvas px-3.5 py-2 focus-visible:outline-amber-100"
             >
-              EcoStawi
+              <BrandLogo className="h-11 sm:h-12" />
             </a>
             <p className="type-body max-w-sm text-canvas/85">
               Kenya-based environmental, climate and technology enterprise.

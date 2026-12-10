@@ -80,6 +80,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
   const [budgetRange, setBudgetRange] = useState('');
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [consent, setConsent] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
 
   // Spam protection states: honeypot + timing + arithmetic check
   const [honeypot, setHoneypot] = useState('');
@@ -212,6 +213,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
     setUploadedFile(null);
     if (fileInputRef.current) fileInputRef.current.value = '';
     setConsent(false);
+    setMarketingOptIn(false);
     setHoneypot('');
     refreshChallenge();
     setErrors({});
@@ -672,7 +674,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                   </div>
                 </FormField>
 
-                {/* Row 9: Consent checkbox */}
+                {/* Row 9: Consent & Optional Communications Checkboxes */}
                 <FormField
                   id="contact-consent"
                   label="Consent to be contacted"
@@ -680,42 +682,51 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                   asGroup
                   error={errors.consent}
                 >
-                  <CheckboxField
-                    id="contact-consent"
-                    label={
-                      <>
-                        I agree to be contacted by EcoStawi Ltd regarding my
-                        enquiry and confirm I have read the{' '}
-                        <a
-                          href={getPathFromRoute('privacy')}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            onNavigate('privacy');
-                          }}
-                          className="font-semibold text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700 hover:decoration-terracotta-700"
-                        >
-                          Privacy Policy
-                        </a>{' '}
-                        and{' '}
-                        <a
-                          href={getPathFromRoute('terms')}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            onNavigate('terms');
-                          }}
-                          className="font-semibold text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700 hover:decoration-terracotta-700"
-                        >
-                          Terms of Use
-                        </a>
-                        .
-                      </>
-                    }
-                    checked={consent}
-                    onChange={(e) => setConsent(e.target.checked)}
-                    hasError={Boolean(errors.consent)}
-                  />
+                  <div className="flex flex-col gap-3">
+                    <CheckboxField
+                      id="contact-consent"
+                      label={
+                        <>
+                          I agree to be contacted by EcoStawi Ltd regarding my
+                          enquiry and acknowledge that I have read the{' '}
+                          <a
+                            href={getPathFromRoute('privacy')}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              onNavigate('privacy');
+                            }}
+                            className="font-semibold text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700 hover:decoration-terracotta-700"
+                          >
+                            Privacy Policy
+                          </a>{' '}
+                          and{' '}
+                          <a
+                            href={getPathFromRoute('terms')}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              onNavigate('terms');
+                            }}
+                            className="font-semibold text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700 hover:decoration-terracotta-700"
+                          >
+                            Terms of Use
+                          </a>
+                          .
+                        </>
+                      }
+                      checked={consent}
+                      onChange={(e) => setConsent(e.target.checked)}
+                      hasError={Boolean(errors.consent)}
+                    />
+
+                    <CheckboxField
+                      id="contact-marketing-optin"
+                      label="I would also like to receive occasional updates, news and communications from EcoStawi Ltd. (Optional)"
+                      checked={marketingOptIn}
+                      onChange={(e) => setMarketingOptIn(e.target.checked)}
+                    />
+                  </div>
                 </FormField>
 
                 <div className="flex flex-wrap items-center gap-3 pt-2">
