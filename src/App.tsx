@@ -6,6 +6,7 @@ import {
   getPathFromRoute,
   getRouteFromPath,
   ROUTE_SEO,
+  SITE_ORIGIN,
   type RouteId,
 } from './data/navigation';
 import { isServiceRoute } from './data/services';
@@ -64,10 +65,7 @@ export default function App() {
   useEffect(() => {
     const seo = ROUTE_SEO[currentRoute];
     const routePath = getPathFromRoute(currentRoute);
-    const fullUrl =
-      typeof window !== 'undefined'
-        ? `${window.location.origin}${routePath}`
-        : routePath;
+    const fullUrl = `${SITE_ORIGIN}${routePath}`;
 
     document.title = seo.title;
 

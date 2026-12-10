@@ -152,7 +152,7 @@ export function TextArea({
 
 export interface CheckboxFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   id: string;
-  label: string;
+  label: ReactNode;
   hasError?: boolean;
 }
 

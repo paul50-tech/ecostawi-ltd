@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { FileText, RefreshCw, ShieldCheck, Upload, X } from 'lucide-react';
+import { FileText, Inbox, Mail, Phone, RefreshCw, ShieldCheck, Upload, X } from 'lucide-react';
 import { MEDIA_ASSETS } from '../data/media';
-import { SERVICE_ITEMS, type RouteId } from '../data/navigation';
+import { getPathFromRoute, SERVICE_ITEMS, type RouteId } from '../data/navigation';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import {
@@ -250,10 +250,65 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
         </ImageOverlay>
       </section>
 
-      {/* 2. Three Enquiry Paths & Contact Form */}
+      {/* 2. Contact Details, Three Enquiry Paths & Contact Form */}
       <section className="eco-section-md bg-surface-muted">
         <div className="eco-container">
           <div className="mx-auto flex max-w-4xl flex-col gap-6">
+            <Card tone="surface" className="p-5 sm:p-6">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+                <div className="flex items-start gap-3">
+                  <Mail
+                    className="mt-0.5 h-5 w-5 shrink-0 text-terracotta-700"
+                    aria-hidden="true"
+                  />
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-xs font-medium text-ink-500">
+                      Email
+                    </span>
+                    <a
+                      href="mailto:info@ecostawi.com"
+                      className="text-sm font-semibold text-forest-900 underline decoration-forest-900/30 underline-offset-4 hover:text-terracotta-700 hover:decoration-terracotta-700"
+                    >
+                      info@ecostawi.com
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <Phone
+                    className="mt-0.5 h-5 w-5 shrink-0 text-terracotta-700"
+                    aria-hidden="true"
+                  />
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-xs font-medium text-ink-500">
+                      Phone
+                    </span>
+                    <a
+                      href="tel:+254705153204"
+                      className="text-sm font-semibold tabular-nums text-forest-900 underline decoration-forest-900/30 underline-offset-4 hover:text-terracotta-700 hover:decoration-terracotta-700"
+                    >
+                      +254 705 153204
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <Inbox
+                    className="mt-0.5 h-5 w-5 shrink-0 text-terracotta-700"
+                    aria-hidden="true"
+                  />
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-xs font-medium text-ink-500">
+                      Postal address
+                    </span>
+                    <span className="text-sm font-semibold text-ink-900">
+                      P.O. Box 1888-00100, Nairobi
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
             <div
               role="tablist"
               aria-label="Enquiry type"
@@ -627,7 +682,36 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                 >
                   <CheckboxField
                     id="contact-consent"
-                    label="I consent to EcoStawi Ltd reviewing this enquiry and contacting me regarding next steps."
+                    label={
+                      <>
+                        I agree to be contacted by EcoStawi Ltd regarding my
+                        enquiry and confirm I have read the{' '}
+                        <a
+                          href={getPathFromRoute('privacy')}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            onNavigate('privacy');
+                          }}
+                          className="font-semibold text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700 hover:decoration-terracotta-700"
+                        >
+                          Privacy Policy
+                        </a>{' '}
+                        and{' '}
+                        <a
+                          href={getPathFromRoute('terms')}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            onNavigate('terms');
+                          }}
+                          className="font-semibold text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700 hover:decoration-terracotta-700"
+                        >
+                          Terms of Use
+                        </a>
+                        .
+                      </>
+                    }
                     checked={consent}
                     onChange={(e) => setConsent(e.target.checked)}
                     hasError={Boolean(errors.consent)}

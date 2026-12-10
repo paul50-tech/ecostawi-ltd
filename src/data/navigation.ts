@@ -75,6 +75,8 @@ export const PRIMARY_NAV_ITEMS: NavItem[] = [
   { id: 'contact', slug: '/contact', label: 'Contact' },
 ];
 
+export const SITE_ORIGIN = 'https://ecostawi.com';
+
 export const PRIMARY_CTAS = {
   discussProject: 'Discuss a Project',
   exploreServices: 'Explore Our Services',
