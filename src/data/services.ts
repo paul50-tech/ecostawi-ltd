@@ -190,7 +190,7 @@ export const SERVICE_PAGES: Record<ServiceRouteId, ServicePageData> = {
       'Grievance mechanism design',
     ],
     ctaLabel: 'Build a Community Partnership',
-    cardImageId: 'DJI_0066',
+    cardImageId: 'DJI_0188',
     heroImageId: 'DJI_0066',
     inlineImageIds: ['Mpozi-1 (1)', 'Chara-6', 'Mpozi-2 (2)'],
     relatedIds: [
