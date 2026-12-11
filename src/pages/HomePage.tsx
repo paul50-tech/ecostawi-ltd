@@ -52,7 +52,7 @@ const SERVICE_PILLAR_CARDS: ServicePillarCard[] = [
   {
     id: 'community-enterprise',
     title: 'Community Development & Green Enterprise',
-    imageId: 'DJI_0066',
+    imageId: 'DJI_0188',
   },
 ];
 
