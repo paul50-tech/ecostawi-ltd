@@ -142,7 +142,7 @@ export const MEDIA_ASSETS = {
   },
   'climate-tech-digital-intelligence': {
     id: 'climate-tech-digital-intelligence',
-    src: '/assets/aistudio/climate_technology_and_digital_intelligence__1__ea5bcfcf.jpg',
+    src: '/assets/images/climate_technology_and_digital_intelligence.webp',
     alt: 'Solar panels, wind turbines, agricultural monitoring drones, weather station, satellite, and analytics console across terraced farmland',
     width: 1344,
     height: 756,
@@ -163,7 +163,7 @@ export const MEDIA_ASSETS = {
   },
   'carbon-nature-finance': {
     id: 'carbon-nature-finance',
-    src: '/assets/aistudio/Carbon_Markets__Climate_Finance___Natural_Capital_47a74ea1.jpg',
+    src: '/assets/images/carbon_markets_climate_finance.webp',
     alt: 'Forested river valley with a sustainable eco-lodge and a solar-powered environmental monitoring station overlooking the canopy',
     width: 1344,
     height: 756,

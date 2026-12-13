@@ -12,7 +12,7 @@ export function BrandLogo({
       className={`relative inline-block aspect-[440/171] shrink-0 overflow-hidden select-none ${className}`}
     >
       <img
-        src="/assets/aistudio/image_1b4bb7f6-removebg-preview_082a9f55.png"
+        src="/assets/images/ecostawi_logo.webp"
         alt="EcoStawi — Verified Nature. Bankable Impact."
         width={500}
         height={500}
