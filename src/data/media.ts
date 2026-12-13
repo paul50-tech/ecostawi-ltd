@@ -140,12 +140,12 @@ export const MEDIA_ASSETS = {
     width: 2000,
     height: 1125,
   },
-  DJI_0333: {
-    id: 'DJI_0333',
-    src: '/assets/images/dji_0333.webp',
-    alt: 'Aerial view of a river bend with a road and bridge crossing the landscape',
-    width: 2000,
-    height: 1125,
+  'climate-tech-digital-intelligence': {
+    id: 'climate-tech-digital-intelligence',
+    src: '/assets/aistudio/climate_technology_and_digital_intelligence__1__ea5bcfcf.jpg',
+    alt: 'Solar panels, wind turbines, agricultural monitoring drones, weather station, satellite, and analytics console across terraced farmland',
+    width: 1344,
+    height: 756,
   },
   DJI_0421: {
     id: 'DJI_0421',
@@ -161,12 +161,12 @@ export const MEDIA_ASSETS = {
     width: 2000,
     height: 1125,
   },
-  DJI_0526: {
-    id: 'DJI_0526',
-    src: '/assets/images/dji_0526.webp',
-    alt: 'Aerial view of lush mangroves along a wide creek',
-    width: 2000,
-    height: 1125,
+  'carbon-nature-finance': {
+    id: 'carbon-nature-finance',
+    src: '/assets/aistudio/Carbon_Markets__Climate_Finance___Natural_Capital_47a74ea1.jpg',
+    alt: 'Forested river valley with a sustainable eco-lodge and a solar-powered environmental monitoring station overlooking the canopy',
+    width: 1344,
+    height: 756,
   },
   'Kipini-2': {
     id: 'Kipini-2',

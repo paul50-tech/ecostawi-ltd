@@ -234,7 +234,7 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                     +254 705 153204
                   </a>
                 </li>
-                <li>P.O. Box 1888-00100, Nairobi</li>
+                <li>P.O.Box 6092 - 00100, Nairobi</li>
               </ul>
               <div className="pt-1">
                 <TextLink

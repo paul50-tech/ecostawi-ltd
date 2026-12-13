@@ -534,7 +534,7 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
                     +254 705 153204
                   </a>
                 </p>
-                <p>Postal Address: P.O. Box 1888–00100, Nairobi, Kenya.</p>
+                <p>Postal Address: P.O.Box 6092 - 00100, Nairobi, Kenya.</p>
                 <p>
                   Website:{' '}
                   <a

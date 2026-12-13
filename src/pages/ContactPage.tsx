@@ -100,6 +100,21 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
     setActivePath(resolveInitialPath(prefill));
   }, [prefill]);
 
+  const isOrganisationOptional = activePath === 'general';
+
+  const selectEnquiryPath = (nextPath: EnquiryPathId) => {
+    setActivePath(nextPath);
+    setSubmittedSummary(null);
+    if (nextPath === 'general') {
+      setErrors((prev) => {
+        if (!prev.organisation) return prev;
+        const next = { ...prev };
+        delete next.organisation;
+        return next;
+      });
+    }
+  };
+
   const activePathLabel = useMemo(
     () => ENQUIRY_PATHS.find((p) => p.id === activePath)?.label ?? 'General enquiry',
     [activePath],
@@ -154,7 +169,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
     if (!fullName.trim()) {
       nextErrors.fullName = 'Please enter your name.';
     }
-    if (!organisation.trim()) {
+    if (activePath !== 'general' && !organisation.trim()) {
       nextErrors.organisation = 'Please enter your organisation.';
     }
     if (!role.trim()) {
@@ -304,7 +319,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                       Postal address
                     </span>
                     <span className="text-sm font-semibold text-ink-900">
-                      P.O. Box 1888-00100, Nairobi
+                      P.O.Box 6092 - 00100, Nairobi
                     </span>
                   </div>
                 </div>
@@ -324,10 +339,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
-                    onClick={() => {
-                      setActivePath(pathOption.id);
-                      setSubmittedSummary(null);
-                    }}
+                    onClick={() => selectEnquiryPath(pathOption.id)}
                     onKeyDown={(e) => {
                       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
                         e.preventDefault();
@@ -335,8 +347,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                         const nextIndex =
                           (index + dir + ENQUIRY_PATHS.length) %
                           ENQUIRY_PATHS.length;
-                        setActivePath(ENQUIRY_PATHS[nextIndex].id);
-                        setSubmittedSummary(null);
+                        selectEnquiryPath(ENQUIRY_PATHS[nextIndex].id);
                       }
                     }}
                     className={`flex min-h-[52px] items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left transition-colors duration-150 sm:px-5 sm:py-4 cursor-pointer ${
@@ -432,17 +443,27 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
 
                   <FormField
                     id="contact-organisation"
-                    label="Organisation"
-                    required
-                    error={errors.organisation}
+                    label={
+                      isOrganisationOptional
+                        ? 'Organisation (optional)'
+                        : 'Organisation'
+                    }
+                    required={!isOrganisationOptional}
+                    error={isOrganisationOptional ? undefined : errors.organisation}
                   >
                     <TextInput
                       id="contact-organisation"
                       type="text"
-                      placeholder="Institution, company, NGO, or cooperative"
+                      placeholder={
+                        isOrganisationOptional
+                          ? 'Optional institution, company, NGO, or cooperative'
+                          : 'Institution, company, NGO, or cooperative'
+                      }
                       value={organisation}
                       onChange={(e) => setOrganisation(e.target.value)}
-                      hasError={Boolean(errors.organisation)}
+                      hasError={
+                        !isOrganisationOptional && Boolean(errors.organisation)
+                      }
                     />
                   </FormField>
                 </div>

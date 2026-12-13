@@ -37,12 +37,12 @@ const SERVICE_PILLAR_CARDS: ServicePillarCard[] = [
   {
     id: 'digital-intelligence',
     title: 'Climate Technology & Digital Intelligence',
-    imageId: 'DJI_0333',
+    imageId: 'climate-tech-digital-intelligence',
   },
   {
     id: 'carbon-nature-finance',
     title: 'Carbon Markets, Climate Finance & Natural Capital',
-    imageId: 'DJI_0526',
+    imageId: 'carbon-nature-finance',
   },
   {
     id: 'biodiversity',
@@ -203,11 +203,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* 2. Introductory Section */}
-      <section className="eco-section-lg border-b border-border-hairline bg-canvas">
+      <section className="eco-section-md border-b border-border-hairline bg-canvas">
         <div className="eco-container">
           <ScrollReveal>
-            <div className="max-w-4xl">
-              <p className="font-serif text-2xl font-normal leading-[1.45] tracking-[-0.01em] text-forest-950 sm:text-3xl lg:text-[2.125rem]">
+            <div className="max-w-3xl">
+              <p className="type-lead text-ink-700">
                 Nature, climate and livelihoods are connected. EcoStawi works
                 across that connection, helping clients assess environmental
                 challenges, design practical interventions, implement programmes

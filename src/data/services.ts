@@ -104,8 +104,8 @@ export const SERVICE_PAGES: Record<ServiceRouteId, ServicePageData> = {
     technologyNote:
       'EcoStawi is developing its digital intelligence capability in phases. The tools used on each assignment will be selected according to project needs, data quality, user capacity and budget.',
     ctaLabel: 'Discuss a Digital Monitoring Need',
-    cardImageId: 'DJI_0333',
-    heroImageId: 'DJI_0333',
+    cardImageId: 'climate-tech-digital-intelligence',
+    heroImageId: 'climate-tech-digital-intelligence',
     inlineImageIds: [],
     relatedIds: [
       'biodiversity',
@@ -130,8 +130,8 @@ export const SERVICE_PAGES: Record<ServiceRouteId, ServicePageData> = {
       'Climate finance concept development',
     ],
     ctaLabel: 'Explore a Climate or Nature Project',
-    cardImageId: 'DJI_0526',
-    heroImageId: 'DJI_0526',
+    cardImageId: 'carbon-nature-finance',
+    heroImageId: 'carbon-nature-finance',
     inlineImageIds: ['DJI_0174-2'],
     relatedIds: [
       'restoration',

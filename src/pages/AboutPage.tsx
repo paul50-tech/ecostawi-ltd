@@ -134,7 +134,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 agriculture, environmental intelligence, biodiversity, climate
                 finance support and green enterprise.
               </p>
-              <p className="type-body text-canvas/85">
+              <p className="type-lead text-canvas/95">
                 We believe environmental progress is strongest when it is
                 grounded in sound technical practice, local participation, clear
                 accountability and long-term economic value. Our work combines

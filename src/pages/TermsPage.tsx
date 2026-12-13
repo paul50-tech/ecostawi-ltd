@@ -441,7 +441,7 @@ export function TermsPage({ onNavigate }: TermsPageProps) {
                     https://ecostawi.com
                   </a>
                 </p>
-                <p>Postal Address: P.O. Box 1888–00100, Nairobi, Kenya.</p>
+                <p>Postal Address: P.O.Box 6092 - 00100, Nairobi, Kenya.</p>
               </div>
               <p className="type-small pt-2 text-ink-500">
                 &copy; 2026 EcoStawi Ltd. All rights reserved.
