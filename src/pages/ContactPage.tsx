@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { FileText, Inbox, Mail, Phone, RefreshCw, ShieldCheck, Upload, X } from 'lucide-react';
+import { FileText, Inbox, Mail, MapPin, Phone, RefreshCw, ShieldCheck, Upload, X } from 'lucide-react';
 import { MEDIA_ASSETS } from '../data/media';
 import { getPathFromRoute, SERVICE_ITEMS, type RouteId } from '../data/navigation';
 import { Button } from '../components/ui/Button';
@@ -272,7 +272,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
         <div className="eco-container">
           <div className="mx-auto flex max-w-4xl flex-col gap-6">
             <Card tone="surface" className="p-5 sm:p-6">
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div className="flex items-start gap-3">
                   <Mail
                     className="mt-0.5 h-5 w-5 shrink-0 text-terracotta-700"
@@ -321,6 +321,26 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                     <span className="text-sm font-semibold text-ink-900">
                       P.O.Box 6092 - 00100, Nairobi
                     </span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <MapPin
+                    className="mt-0.5 h-5 w-5 shrink-0 text-terracotta-700"
+                    aria-hidden="true"
+                  />
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-xs font-medium text-ink-500">
+                      Office location
+                    </span>
+                    <a
+                      href="https://maps.app.goo.gl/hVnXDX292Wv9PRnf7"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-semibold text-forest-900 underline decoration-forest-900/30 underline-offset-4 hover:text-terracotta-700 hover:decoration-terracotta-700"
+                    >
+                      Railways Court, Utawala, Nairobi. Next to Muungano Police Station.
+                    </a>
                   </div>
                 </div>
               </div>

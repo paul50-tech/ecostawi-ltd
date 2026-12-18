@@ -235,6 +235,18 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                   </a>
                 </li>
                 <li>P.O.Box 6092 - 00100, Nairobi</li>
+                <li>
+                  <a
+                    href="https://maps.app.goo.gl/hVnXDX292Wv9PRnf7"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white hover:underline underline-offset-4 focus-visible:outline-amber-100"
+                  >
+                    Railways Court, Utawala, Nairobi
+                    <br />
+                    Next to Muungano Police Station
+                  </a>
+                </li>
               </ul>
               <div className="pt-1">
                 <TextLink

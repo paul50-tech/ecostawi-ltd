@@ -442,6 +442,17 @@ export function TermsPage({ onNavigate }: TermsPageProps) {
                   </a>
                 </p>
                 <p>Postal Address: P.O.Box 6092 - 00100, Nairobi, Kenya.</p>
+                <p>
+                  Office Location:{' '}
+                  <a
+                    href="https://maps.app.goo.gl/hVnXDX292Wv9PRnf7"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700"
+                  >
+                    Railways Court, Utawala, Nairobi. Next to Muungano Police Station.
+                  </a>
+                </p>
               </div>
               <p className="type-small pt-2 text-ink-500">
                 &copy; 2026 EcoStawi Ltd. All rights reserved.
