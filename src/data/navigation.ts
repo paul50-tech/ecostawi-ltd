@@ -123,74 +123,74 @@ export function getPathFromRoute(route: RouteId): string {
 
 export const ROUTE_SEO: Record<RouteId, { title: string; description: string }> = {
   home: {
-    title: 'EcoStawi Ltd | Environmental, Climate & Technology Enterprise',
+    title: 'EcoStawi | Environmental & Climate Solutions, Kenya',
     description:
-      'EcoStawi Ltd combines environmental expertise, climate-smart agriculture, digital intelligence and community partnerships to help institutions and communities deliver measurable outcomes for nature and livelihoods.',
+      'EcoStawi combines environmental expertise, climate-smart agriculture, digital intelligence and community partnerships to deliver measurable outcomes.',
   },
   about: {
-    title: 'About | EcoStawi Ltd',
+    title: 'About EcoStawi | Vision, Mission and Values',
     description:
-      'EcoStawi Ltd is a Kenya-based environmental, climate and technology enterprise combining ecological knowledge, climate-smart agriculture, digital intelligence and community partnerships.',
+      'EcoStawi is a Kenya-based environmental, climate and technology enterprise working with institutions, businesses and communities worldwide.',
   },
   'what-we-do': {
-    title: 'What We Do | EcoStawi Ltd',
+    title: 'Our Services | Environmental & Climate Solutions | EcoStawi',
     description:
-      'Explore EcoStawi services across restoration, climate-smart agriculture, digital intelligence, carbon and nature finance support, biodiversity, and community enterprise.',
+      'Six service areas: restoration, climate-smart agriculture, digital intelligence, carbon and nature finance, biodiversity and community enterprise.',
   },
   restoration: {
-    title: 'Nature Restoration & Environmental Conservation | What We Do | EcoStawi Ltd',
+    title: 'Nature Restoration & Conservation | EcoStawi',
     description:
-      'EcoStawi supports restoration programmes that respond to local ecological conditions and community priorities.',
+      'Restoration planning, indigenous planting, mangrove and riparian restoration, soil and water conservation, with monitoring and maintenance built in.',
   },
   'climate-smart-agriculture': {
-    title: 'Climate-Smart Agriculture | What We Do | EcoStawi Ltd',
+    title: 'Climate-Smart Agriculture Support | EcoStawi',
     description:
-      'EcoStawi supports farmers, cooperatives and agricultural organisations with practical approaches that improve farm resilience, soil and water management and sustainable production.',
+      'Farm assessments, agroforestry, water-efficient planning and farmer training to make farms more productive and resilient to climate risk.',
   },
   'digital-intelligence': {
-    title: 'Climate Technology & Digital Intelligence | What We Do | EcoStawi Ltd',
+    title: 'Climate Technology & Digital Intelligence | EcoStawi',
     description:
-      'EcoStawi uses geospatial tools and practical digital workflows to help clients plan, document and monitor environmental and agricultural programmes.',
+      'GIS mapping, GPS field data, satellite imagery, digital project registers and monitoring dashboards that turn field information into better decisions.',
   },
   'carbon-nature-finance': {
-    title: 'Carbon Markets, Climate Finance & Natural Capital | What We Do | EcoStawi Ltd',
+    title: 'Carbon Markets & Climate Finance Support | EcoStawi',
     description:
-      'EcoStawi supports early-stage assessment and development of climate and nature-related project opportunities.',
+      'Early-stage assessment and development of climate and nature project opportunities, from concept and data needs to monitoring and finance pathways.',
   },
   biodiversity: {
-    title: 'Biodiversity & Ecosystem Intelligence | What We Do | EcoStawi Ltd',
+    title: 'Biodiversity & Ecosystem Intelligence | EcoStawi',
     description:
-      'EcoStawi supports biodiversity and ecosystem assessment, mapping and monitoring to inform restoration, conservation and responsible land management.',
+      'Habitat mapping, biodiversity baselines, species observation and threat assessment to inform restoration, conservation and responsible land management.',
   },
   'community-enterprise': {
-    title: 'Community Development & Green Enterprise | What We Do | EcoStawi Ltd',
+    title: 'Community Development & Green Enterprise | EcoStawi',
     description:
-      'EcoStawi supports community engagement, green skills, enterprise development and transparent participation models that connect environmental work with local opportunity.',
+      'Community engagement, green skills, enterprise development and transparent participation models that connect environmental work with local opportunity.',
   },
   technology: {
-    title: 'Technology | EcoStawi Ltd',
+    title: 'EcoStawi Technology | Digital Intelligence from the Field',
     description:
-      'Digital intelligence grounded in field realities, bringing together geospatial information, field records, monitoring workflows and clear reporting.',
+      'Our developing technology brings geospatial data, field records and monitoring workflows together for traceable, well-managed environmental work.',
   },
   partners: {
-    title: 'Partners | EcoStawi Ltd',
+    title: 'Partner With EcoStawi | Better Outcomes Together',
     description:
-      'EcoStawi works with clients and specialist partners to bring the right expertise, technology and local knowledge to each assignment.',
+      'We work with public institutions, businesses, development organisations, universities, technical experts and community enterprises. Start a partnership.',
   },
   contact: {
-    title: 'Contact | EcoStawi Ltd',
+    title: 'Contact EcoStawi | Discuss a Project',
     description:
-      'Share your environmental, climate, agriculture or community development challenge. Our team will review your enquiry and identify the most appropriate next step.',
+      'Share your environmental, climate, agriculture or community development challenge. Our team will review your enquiry and suggest a next step.',
   },
   privacy: {
     title: 'Privacy Policy | EcoStawi Ltd',
     description:
-      'How EcoStawi Ltd handles personal and enquiry information submitted through this website.',
+      'How EcoStawi Ltd collects, uses, stores and protects personal data under the Kenya Data Protection Act, 2019.',
   },
   terms: {
     title: 'Terms of Use | EcoStawi Ltd',
     description:
-      'Terms governing access to and use of the EcoStawi Ltd website and enquiry forms.',
+      'Terms governing use of the EcoStawi website, including submissions, intellectual property and limits of liability.',
   },
   'not-found': {
     title: 'Page Not Found | EcoStawi Ltd',

@@ -228,10 +228,18 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                 </li>
                 <li>
                   <a
-                    href="tel:+254705153204"
+                    href="tel:+254187449426"
                     className="tabular-nums hover:text-white hover:underline underline-offset-4 focus-visible:outline-amber-100"
                   >
-                    +254 705 153204
+                    +254 187 449426
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="tel:+254187449427"
+                    className="tabular-nums hover:text-white hover:underline underline-offset-4 focus-visible:outline-amber-100"
+                  >
+                    +254 187 449427
                   </a>
                 </li>
                 <li>P.O.Box 6092 - 00100, Nairobi</li>

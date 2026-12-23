@@ -300,12 +300,20 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                     <span className="text-xs font-medium text-ink-500">
                       Phone
                     </span>
-                    <a
-                      href="tel:+254705153204"
-                      className="text-sm font-semibold tabular-nums text-forest-900 underline decoration-forest-900/30 underline-offset-4 hover:text-terracotta-700 hover:decoration-terracotta-700"
-                    >
-                      +254 705 153204
-                    </a>
+                    <div className="flex flex-col gap-0.5">
+                      <a
+                        href="tel:+254187449426"
+                        className="w-fit text-sm font-semibold tabular-nums text-forest-900 underline decoration-forest-900/30 underline-offset-4 hover:text-terracotta-700 hover:decoration-terracotta-700"
+                      >
+                        +254 187 449426
+                      </a>
+                      <a
+                        href="tel:+254187449427"
+                        className="w-fit text-sm font-semibold tabular-nums text-forest-900 underline decoration-forest-900/30 underline-offset-4 hover:text-terracotta-700 hover:decoration-terracotta-700"
+                      >
+                        +254 187 449427
+                      </a>
+                    </div>
                   </div>
                 </div>
 
