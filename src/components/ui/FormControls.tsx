@@ -183,7 +183,7 @@ export function CheckboxField({
 export interface FormStatusBannerProps {
   status: 'success' | 'error';
   title: string;
-  message: string;
+  message: ReactNode;
 }
 
 export function FormStatusBanner({ status, title, message }: FormStatusBannerProps) {

@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { FileText, Inbox, Mail, MapPin, Phone, RefreshCw, ShieldCheck, Upload, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { Inbox, Mail, MapPin, Phone, RefreshCw, ShieldCheck } from 'lucide-react';
 import { MEDIA_ASSETS } from '../data/media';
 import { getPathFromRoute, SERVICE_ITEMS, type RouteId } from '../data/navigation';
 import { Button } from '../components/ui/Button';
@@ -28,6 +28,8 @@ const ENQUIRY_PATHS: EnquiryPathOption[] = [
   { id: 'proposal', label: 'Request a proposal' },
   { id: 'careers-partner', label: 'Careers / partner enquiry' },
 ];
+
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xkjbpaad';
 
 export interface ContactPageProps {
   prefill?: ContactPrefill;
@@ -63,7 +65,6 @@ function resolveInitialPath(prefill?: ContactPrefill): EnquiryPathId {
 
 export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
   const formLoadedAtRef = useRef<number>(Date.now());
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [activePath, setActivePath] = useState<EnquiryPathId>(() =>
     resolveInitialPath(prefill),
@@ -78,7 +79,6 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
   const [description, setDescription] = useState('');
   const [timeline, setTimeline] = useState('');
   const [budgetRange, setBudgetRange] = useState('');
-  const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [consent, setConsent] = useState(false);
   const [marketingOptIn, setMarketingOptIn] = useState(false);
 
@@ -88,6 +88,8 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
   const [challengeAnswer, setChallengeAnswer] = useState('');
 
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const [submittedSummary, setSubmittedSummary] = useState<{
     name: string;
     pathLabel: string;
@@ -105,6 +107,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
   const selectEnquiryPath = (nextPath: EnquiryPathId) => {
     setActivePath(nextPath);
     setSubmittedSummary(null);
+    setSubmitError(false);
     if (nextPath === 'general') {
       setErrors((prev) => {
         if (!prev.organisation) return prev;
@@ -120,43 +123,18 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
     [activePath],
   );
 
-  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0] ?? null;
-    if (file && file.size > 10 * 1024 * 1024) {
-      setErrors((prev) => ({
-        ...prev,
-        fileUpload: 'Please select a file smaller than 10 MB.',
-      }));
-      setUploadedFile(null);
-      if (fileInputRef.current) fileInputRef.current.value = '';
-      return;
-    }
-
-    setErrors((prev) => {
-      const next = { ...prev };
-      delete next.fileUpload;
-      return next;
-    });
-    setUploadedFile(file);
-  };
-
-  const handleRemoveFile = () => {
-    setUploadedFile(null);
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
-    }
-  };
-
   const refreshChallenge = () => {
     setChallenge(createChallenge());
     setChallengeAnswer('');
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
-    // Silent bot trap (honeypot populated or instantaneous scripted submit)
+    // Silent bot trap (honeypot populated)
     if (honeypot.trim() !== '') {
+      setSubmitError(false);
       setSubmittedSummary({
         name: fullName.trim() || 'Visitor',
         pathLabel: activePathLabel,
@@ -203,13 +181,58 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
 
     setErrors(nextErrors);
 
-    if (Object.keys(nextErrors).length === 0) {
+    if (Object.keys(nextErrors).length > 0) {
+      setSubmittedSummary(null);
+      setSubmitError(false);
+      return;
+    }
+
+    const selectedServiceLabel =
+      SERVICE_ITEMS.find((s) => s.id === areaOfInterest)?.label ?? areaOfInterest;
+
+    setIsSubmitting(true);
+    setSubmitError(false);
+    setSubmittedSummary(null);
+
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          formType: activePathLabel,
+          name: fullName.trim(),
+          organisation: organisation.trim(),
+          role: role.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          location: location.trim(),
+          areaOfInterest: selectedServiceLabel,
+          description: description.trim(),
+          timeline: timeline.trim(),
+          budgetRange: budgetRange.trim(),
+          consent: consent ? 'Yes' : 'No',
+          marketingOptIn: marketingOptIn ? 'Yes' : 'No',
+          _gotcha: honeypot,
+          _subject: `EcoStawi Contact: ${activePathLabel} — ${fullName.trim()}`,
+        }),
+      });
+
+      if (!response.ok) {
+        setSubmitError(true);
+        return;
+      }
+
       setSubmittedSummary({
         name: fullName.trim(),
         pathLabel: activePathLabel,
       });
-    } else {
-      setSubmittedSummary(null);
+    } catch {
+      setSubmitError(true);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -225,13 +248,12 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
     setDescription('');
     setTimeline('');
     setBudgetRange('');
-    setUploadedFile(null);
-    if (fileInputRef.current) fileInputRef.current.value = '';
     setConsent(false);
     setMarketingOptIn(false);
     setHoneypot('');
     refreshChallenge();
     setErrors({});
+    setSubmitError(false);
     setSubmittedSummary(null);
   };
 
@@ -426,6 +448,27 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                   />
                 )}
 
+                {submitError && !submittedSummary && (
+                  <FormStatusBanner
+                    status="error"
+                    title="Unable to send your enquiry"
+                    message={
+                      <>
+                        Something went wrong while sending your message. Your
+                        details have been kept below — please check your
+                        connection and try again, or call{' '}
+                        <a
+                          href="tel:+254187449426"
+                          className="font-semibold text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700"
+                        >
+                          +254 187 449426
+                        </a>
+                        .
+                      </>
+                    }
+                  />
+                )}
+
                 {Object.keys(errors).length > 0 && !submittedSummary && (
                   <FormStatusBanner
                     status="error"
@@ -439,10 +482,10 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                   className="pointer-events-none fixed -left-[9999px] top-auto h-px w-px overflow-hidden opacity-0"
                   aria-hidden="true"
                 >
-                  <label htmlFor="contact-website-field">Website</label>
+                  <label htmlFor="contact-gotcha-field">Leave this field empty</label>
                   <input
-                    id="contact-website-field"
-                    name="website"
+                    id="contact-gotcha-field"
+                    name="_gotcha"
                     type="text"
                     tabIndex={-1}
                     autoComplete="off"
@@ -634,59 +677,11 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                   </FormField>
                 </div>
 
-                {/* Row 7: File upload (optional) */}
-                <FormField
-                  id="contact-file"
-                  label="File upload (optional)"
-                  hint="Accepted formats: PDF, DOC, DOCX, XLSX, CSV, PNG, JPG (max 10 MB)"
-                  error={errors.fileUpload}
-                >
-                  <div className="flex flex-col gap-3 rounded-lg border border-dashed border-border-strong bg-canvas px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex items-center gap-3 min-w-0">
-                      {uploadedFile ? (
-                        <FileText
-                          className="h-5 w-5 shrink-0 text-forest-900"
-                          aria-hidden="true"
-                        />
-                      ) : (
-                        <Upload
-                          className="h-5 w-5 shrink-0 text-ink-500"
-                          aria-hidden="true"
-                        />
-                      )}
-                      <span className="truncate text-sm text-ink-700">
-                        {uploadedFile ? uploadedFile.name : 'No file selected'}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-2 shrink-0">
-                      <input
-                        ref={fileInputRef}
-                        id="contact-file"
-                        type="file"
-                        accept=".pdf,.doc,.docx,.xlsx,.xls,.csv,.png,.jpg,.jpeg"
-                        onChange={handleFileChange}
-                        className="sr-only"
-                      />
-                      <label
-                        htmlFor="contact-file"
-                        className="inline-flex min-h-[40px] cursor-pointer items-center justify-center rounded-lg border border-forest-900/35 bg-surface px-4 py-2 text-xs font-semibold text-forest-900 transition-colors hover:border-forest-900 hover:bg-forest-50"
-                      >
-                        {uploadedFile ? 'Replace file' : 'Choose file'}
-                      </label>
-                      {uploadedFile && (
-                        <button
-                          type="button"
-                          onClick={handleRemoveFile}
-                          aria-label="Remove selected file"
-                          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border-hairline bg-surface text-ink-700 hover:bg-surface-muted hover:text-ink-900 cursor-pointer"
-                        >
-                          <X className="h-4 w-4" aria-hidden="true" />
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                </FormField>
+                {/* Row 7: Documents note */}
+                <p className="rounded-lg border border-border-hairline bg-canvas px-4 py-3.5 text-sm text-ink-700">
+                  Have documents to share? We&apos;ll reply to your enquiry and
+                  you can send them then.
+                </p>
 
                 {/* Row 8: Spam Protection Check */}
                 <FormField
@@ -779,8 +774,13 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                 </FormField>
 
                 <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <Button type="submit" variant="primary" size="lg">
-                    Submit Enquiry
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="lg"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? 'Sending...' : 'Submit Enquiry'}
                   </Button>
                   {submittedSummary && (
                     <Button

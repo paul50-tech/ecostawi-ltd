@@ -85,12 +85,17 @@ const PARTNER_TYPES = [
   'Community enterprises',
 ] as const;
 
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xkjbpaad';
+
 export function PartnersPage({ onNavigate }: PartnersPageProps) {
   const [name, setName] = useState('');
   const [organisation, setOrganisation] = useState('');
   const [partnershipType, setPartnershipType] = useState('');
   const [message, setMessage] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const scrollToPartnerForm = () => {
@@ -100,8 +105,17 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
     }
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    // Silent bot trap (honeypot populated)
+    if (honeypot.trim() !== '') {
+      setSubmitError(false);
+      setSubmitted(true);
+      return;
+    }
+
     const nextErrors: Record<string, string> = {};
 
     if (!name.trim()) {
@@ -119,10 +133,48 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
     }
 
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length === 0) {
-      setSubmitted(true);
-    } else {
+    if (Object.keys(nextErrors).length > 0) {
       setSubmitted(false);
+      setSubmitError(false);
+      return;
+    }
+
+    const selectedAreaLabel =
+      PARTNERSHIP_AREAS.find((a) => a.id === partnershipType)?.title ??
+      partnershipType;
+
+    setIsSubmitting(true);
+    setSubmitError(false);
+    setSubmitted(false);
+
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          formType: 'Partner enquiry',
+          name: name.trim(),
+          organisation: organisation.trim(),
+          partnershipType: selectedAreaLabel,
+          message: message.trim(),
+          _gotcha: honeypot,
+          _subject: `EcoStawi Partner Enquiry — ${organisation.trim()}`,
+        }),
+      });
+
+      if (!response.ok) {
+        setSubmitError(true);
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setSubmitError(true);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -131,7 +183,9 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
     setOrganisation('');
     setPartnershipType('');
     setMessage('');
+    setHoneypot('');
     setErrors({});
+    setSubmitError(false);
     setSubmitted(false);
   };
 
@@ -286,6 +340,27 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
                     />
                   )}
 
+                  {submitError && !submitted && (
+                    <FormStatusBanner
+                      status="error"
+                      title="Unable to send your enquiry"
+                      message={
+                        <>
+                          Something went wrong while sending your message. Your
+                          details have been kept below — please check your
+                          connection and try again, or call{' '}
+                          <a
+                            href="tel:+254187449426"
+                            className="font-semibold text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700"
+                          >
+                            +254 187 449426
+                          </a>
+                          .
+                        </>
+                      }
+                    />
+                  )}
+
                   {Object.keys(errors).length > 0 && !submitted && (
                     <FormStatusBanner
                       status="error"
@@ -293,6 +368,25 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
                       message="Required fields show inline guidance below."
                     />
                   )}
+
+                  {/* Honeypot anti-spam trap */}
+                  <div
+                    className="pointer-events-none fixed -left-[9999px] top-auto h-px w-px overflow-hidden opacity-0"
+                    aria-hidden="true"
+                  >
+                    <label htmlFor="partner-gotcha-field">
+                      Leave this field empty
+                    </label>
+                    <input
+                      id="partner-gotcha-field"
+                      name="_gotcha"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                    />
+                  </div>
 
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <FormField
@@ -366,8 +460,13 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
                   </FormField>
 
                   <div className="flex flex-wrap items-center gap-3 pt-2">
-                    <Button type="submit" variant="primary" size="md">
-                      {PRIMARY_CTAS.partnerWithUs}
+                    <Button
+                      type="submit"
+                      variant="primary"
+                      size="md"
+                      disabled={isSubmitting}
+                    >
+                      {isSubmitting ? 'Sending...' : PRIMARY_CTAS.partnerWithUs}
                     </Button>
                     {submitted && (
                       <Button
