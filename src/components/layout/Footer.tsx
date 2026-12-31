@@ -77,11 +77,17 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
   };
 
   return (
-    <footer className="bg-forest-950 text-canvas border-t border-forest-800">
-      <div className="eco-container py-14 lg:py-16">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+    <footer className="relative overflow-hidden border-t border-forest-800 bg-forest-950 text-canvas">
+      {/* Subtle tonal depth wash keeping deep forest green calm and legible */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(12,98,41,0.34)_0%,_transparent_58%)]"
+        aria-hidden="true"
+      />
+
+      <div className="eco-container relative z-10 py-16 lg:py-20">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Brand, Tagline & Social Links */}
-          <div className="flex flex-col gap-5 lg:col-span-4">
+          <div className="flex flex-col gap-6 lg:col-span-4">
             <a
               href={getPathFromRoute('home')}
               onClick={(e) => {
@@ -89,14 +95,14 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                 handleNav('home');
               }}
               aria-label="EcoStawi home"
-              className="inline-flex w-fit items-center rounded-lg bg-canvas px-3.5 py-2 focus-visible:outline-amber-100"
+              className="inline-flex w-fit items-center rounded-xl bg-white px-4 py-2.5 shadow-[0_12px_30px_-14px_rgba(0,0,0,0.45)] ring-1 ring-white/25 transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-earth-100"
             >
               <BrandLogo className="h-11 sm:h-12" />
             </a>
             <p className="type-body max-w-sm text-canvas/85">
               Kenya-based environmental, climate and technology enterprise.
             </p>
-            <div className="pt-1">
+            <div>
               <Button
                 variant="on-dark"
                 size="md"
@@ -105,7 +111,7 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                 {PRIMARY_CTAS.discussProject}
               </Button>
             </div>
-            <div className="flex flex-wrap items-center gap-2.5 pt-2" aria-label="Social media">
+            <div className="flex flex-wrap items-center gap-2.5 pt-1" aria-label="Social media">
               {SOCIAL_LINKS.map((social) => (
                 <a
                   key={social.name}
@@ -113,7 +119,7 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                   target="_blank"
                   rel="noopener"
                   aria-label={social.name}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-forest-900/60 text-canvas/85 transition-colors duration-150 hover:border-amber-100/50 hover:text-white focus-visible:outline-amber-100"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/18 bg-forest-900/75 text-canvas/90 transition-[color,background-color,border-color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-leaf-600 hover:bg-leaf-600 hover:text-white focus-visible:outline-earth-100"
                 >
                   {social.icon}
                 </a>
@@ -122,12 +128,12 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
           </div>
 
           {/* Sitemap & Contact Columns */}
-          <div className="grid grid-cols-1 gap-10 sm:grid-cols-3 lg:col-span-8">
-            <div className="flex flex-col gap-3">
-              <h2 className="font-sans text-sm font-semibold text-amber-100">
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-3 lg:col-span-8 lg:gap-8">
+            <div className="flex flex-col gap-4">
+              <h2 className="border-b border-white/15 pb-3 font-sans text-xs font-semibold uppercase tracking-[0.07em] text-earth-100">
                 Enterprise
               </h2>
-              <ul className="flex flex-col gap-2.5 text-sm text-canvas/85">
+              <ul className="flex flex-col gap-0.5 text-sm text-canvas/85 sm:gap-3">
                 <li>
                   <a
                     href={getPathFromRoute('home')}
@@ -135,7 +141,7 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                       e.preventDefault();
                       handleNav('home');
                     }}
-                    className="hover:text-white hover:underline underline-offset-4 focus-visible:outline-amber-100"
+                    className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-white hover:underline underline-offset-4 focus-visible:outline-earth-100 sm:min-h-0"
                   >
                     Home
                   </a>
@@ -147,7 +153,7 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                       e.preventDefault();
                       handleNav('about');
                     }}
-                    className="hover:text-white hover:underline underline-offset-4 focus-visible:outline-amber-100"
+                    className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-white hover:underline underline-offset-4 focus-visible:outline-earth-100 sm:min-h-0"
                   >
                     About
                   </a>
@@ -159,7 +165,7 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                       e.preventDefault();
                       handleNav('technology');
                     }}
-                    className="hover:text-white hover:underline underline-offset-4 focus-visible:outline-amber-100"
+                    className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-white hover:underline underline-offset-4 focus-visible:outline-earth-100 sm:min-h-0"
                   >
                     Technology
                   </a>
@@ -171,7 +177,7 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                       e.preventDefault();
                       handleNav('partners');
                     }}
-                    className="hover:text-white hover:underline underline-offset-4 focus-visible:outline-amber-100"
+                    className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-white hover:underline underline-offset-4 focus-visible:outline-earth-100 sm:min-h-0"
                   >
                     Partners
                   </a>
@@ -179,11 +185,11 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
               </ul>
             </div>
 
-            <div className="flex flex-col gap-3">
-              <h2 className="font-sans text-sm font-semibold text-amber-100">
+            <div className="flex flex-col gap-4">
+              <h2 className="border-b border-white/15 pb-3 font-sans text-xs font-semibold uppercase tracking-[0.07em] text-earth-100">
                 What We Do
               </h2>
-              <ul className="flex flex-col gap-2.5 text-sm text-canvas/85">
+              <ul className="flex flex-col gap-0.5 text-sm text-canvas/85 sm:gap-3">
                 <li>
                   <a
                     href={getPathFromRoute('what-we-do')}
@@ -191,7 +197,7 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                       e.preventDefault();
                       handleNav('what-we-do');
                     }}
-                    className="font-medium text-canvas hover:text-white hover:underline underline-offset-4 focus-visible:outline-amber-100"
+                    className="inline-flex min-h-[44px] items-center font-semibold text-canvas transition-colors duration-150 hover:text-white hover:underline underline-offset-4 focus-visible:outline-earth-100 sm:min-h-0"
                   >
                     All Services
                   </a>
@@ -204,7 +210,7 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                         e.preventDefault();
                         handleNav(service.id);
                       }}
-                      className="hover:text-white hover:underline underline-offset-4 focus-visible:outline-amber-100"
+                      className="inline-flex min-h-[44px] items-center py-1 leading-snug transition-colors duration-150 hover:text-white hover:underline underline-offset-4 focus-visible:outline-earth-100 sm:min-h-0 sm:py-0"
                     >
                       {service.label}
                     </a>
@@ -213,15 +219,15 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
               </ul>
             </div>
 
-            <div className="flex flex-col gap-3">
-              <h2 className="font-sans text-sm font-semibold text-amber-100">
+            <div className="flex flex-col gap-4">
+              <h2 className="border-b border-white/15 pb-3 font-sans text-xs font-semibold uppercase tracking-[0.07em] text-earth-100">
                 Contact
               </h2>
-              <ul className="flex flex-col gap-2.5 text-sm text-canvas/85">
+              <ul className="flex flex-col gap-1 text-sm text-canvas/85 sm:gap-3">
                 <li>
                   <a
                     href="mailto:info@ecostawi.com"
-                    className="hover:text-white hover:underline underline-offset-4 focus-visible:outline-amber-100"
+                    className="inline-flex min-h-[44px] items-center break-all font-medium text-canvas transition-colors duration-150 hover:text-white hover:underline underline-offset-4 focus-visible:outline-earth-100 sm:min-h-0 sm:break-normal"
                   >
                     info@ecostawi.com
                   </a>
@@ -229,7 +235,7 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                 <li>
                   <a
                     href="tel:+254187449426"
-                    className="tabular-nums hover:text-white hover:underline underline-offset-4 focus-visible:outline-amber-100"
+                    className="inline-flex min-h-[44px] items-center tabular-nums transition-colors duration-150 hover:text-white hover:underline underline-offset-4 focus-visible:outline-earth-100 sm:min-h-0"
                   >
                     +254 187 449426
                   </a>
@@ -237,18 +243,18 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                 <li>
                   <a
                     href="tel:+254187449427"
-                    className="tabular-nums hover:text-white hover:underline underline-offset-4 focus-visible:outline-amber-100"
+                    className="inline-flex min-h-[44px] items-center tabular-nums transition-colors duration-150 hover:text-white hover:underline underline-offset-4 focus-visible:outline-earth-100 sm:min-h-0"
                   >
                     +254 187 449427
                   </a>
                 </li>
-                <li>P.O.Box 6092 - 00100, Nairobi</li>
+                <li className="py-1 sm:py-0">P.O.Box 6092 - 00100, Nairobi</li>
                 <li>
                   <a
                     href="https://maps.app.goo.gl/hVnXDX292Wv9PRnf7"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-white hover:underline underline-offset-4 focus-visible:outline-amber-100"
+                    className="inline-flex min-h-[44px] items-center py-1 leading-relaxed transition-colors duration-150 hover:text-white hover:underline underline-offset-4 focus-visible:outline-earth-100 sm:min-h-0 sm:py-0"
                   >
                     Railways Court, Utawala, Nairobi
                     <br />
@@ -256,7 +262,7 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                   </a>
                 </li>
               </ul>
-              <div className="pt-1">
+              <div className="pt-2">
                 <TextLink
                   tone="light"
                   href={getPathFromRoute('contact')}
@@ -272,16 +278,16 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/15 pt-8 text-xs text-canvas/85 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/15 pt-8 text-xs text-canvas/85 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {currentYear} EcoStawi Ltd. All rights reserved.</p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 sm:gap-y-2">
             <a
               href={getPathFromRoute('privacy')}
               onClick={(e) => {
                 e.preventDefault();
                 handleNav('privacy');
               }}
-              className="hover:text-white hover:underline underline-offset-4 focus-visible:outline-amber-100"
+              className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-white hover:underline underline-offset-4 focus-visible:outline-earth-100 sm:min-h-0"
             >
               Privacy Policy
             </a>
@@ -291,14 +297,14 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                 e.preventDefault();
                 handleNav('terms');
               }}
-              className="hover:text-white hover:underline underline-offset-4 focus-visible:outline-amber-100"
+              className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-white hover:underline underline-offset-4 focus-visible:outline-earth-100 sm:min-h-0"
             >
               Terms of Use
             </a>
             <button
               type="button"
               onClick={onOpenCookieSettings}
-              className="hover:text-white hover:underline underline-offset-4 focus-visible:outline-amber-100 cursor-pointer"
+              className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-white hover:underline underline-offset-4 focus-visible:outline-earth-100 sm:min-h-0 cursor-pointer"
             >
               Cookie Notice
             </button>
@@ -308,7 +314,7 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                 e.preventDefault();
                 handleNav('contact');
               }}
-              className="hover:text-white hover:underline underline-offset-4 focus-visible:outline-amber-100"
+              className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-white hover:underline underline-offset-4 focus-visible:outline-earth-100 sm:min-h-0"
             >
               Contact Form
             </a>

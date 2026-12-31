@@ -129,7 +129,11 @@ export default function App() {
       window.history.pushState({ route }, '', targetPath);
     }
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
   };
 
   const handleCookieChoice = (choice: 'all' | 'essential') => {

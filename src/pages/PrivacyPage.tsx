@@ -8,23 +8,26 @@ export interface PrivacyPageProps {
 export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
   return (
     <div>
-      <section className="eco-section-md border-b border-border-hairline bg-canvas">
-        <div className="eco-container max-w-3xl">
-          <div className="flex flex-col gap-3">
-            <p className="type-kicker text-terracotta-700">EcoStawi Ltd</p>
-            <h1 className="type-h1 text-ink-900">Privacy Policy</h1>
-            <div className="flex flex-wrap items-center gap-2 text-sm text-ink-500">
-              <span>Effective Date: 10 December 2026</span>
-              <span aria-hidden="true">·</span>
-              <span>Last Updated: 10 December 2026</span>
+      <section className="eco-section-lg border-b border-border-hairline bg-canvas">
+        <div className="eco-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            <div className="flex max-w-[65ch] flex-col gap-3 lg:col-span-8">
+              <p className="type-kicker text-earth-700">EcoStawi Ltd</p>
+              <h1 className="type-h1 text-ink-900">Privacy Policy</h1>
+              <div className="flex flex-wrap items-center gap-2 text-sm text-ink-500">
+                <span>Effective Date: 10 December 2026</span>
+                <span aria-hidden="true">·</span>
+                <span>Last Updated: 10 December 2026</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="eco-section-md bg-surface">
-        <div className="eco-container max-w-3xl">
-          <div className="flex flex-col gap-10">
+      <section className="eco-section-lg bg-surface">
+        <div className="eco-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+          <div className="flex max-w-[65ch] flex-col gap-12 leading-[1.7] lg:col-span-8">
             {/* 1. Introduction */}
             <section className="flex flex-col gap-3 border-b border-border-hairline pb-8">
               <h2 className="type-h3 text-ink-900">1. Introduction</h2>
@@ -43,7 +46,7 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
                 disclose and protect personal data when you visit our website at{' '}
                 <a
                   href="https://ecostawi.com"
-                  className="font-medium text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700"
+                  className="font-medium text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-earth-700"
                 >
                   https://ecostawi.com
                 </a>
@@ -465,7 +468,7 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
                     e.preventDefault();
                     onNavigate('terms');
                   }}
-                  className="font-medium text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700"
+                  className="font-medium text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-earth-700"
                 >
                   terms of use
                 </a>{' '}
@@ -503,24 +506,24 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
                 to your personal data or the exercise of your data protection
                 rights, please contact:
               </p>
-              <div className="flex flex-col gap-1.5 rounded-xl border border-border-hairline bg-canvas p-6 type-body text-ink-700">
+              <div className="type-body flex flex-col gap-2 rounded-xl border border-border-hairline bg-canvas p-5 text-ink-700 sm:gap-1.5 sm:p-6">
                 <p className="font-semibold text-ink-900">
                   EcoStawi Ltd — Data Protection Contact
                 </p>
-                <p>
+                <p className="break-words">
                   Email:{' '}
                   <a
                     href="mailto:info@ecostawi.com"
-                    className="font-medium text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700"
+                    className="inline-flex min-h-[44px] items-center break-all font-medium text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-earth-700 sm:inline sm:min-h-0 sm:break-normal"
                   >
                     info@ecostawi.com
                   </a>
                 </p>
-                <p>
+                <p className="break-words">
                   Privacy enquiries:{' '}
                   <a
                     href="mailto:privacy@ecostawi.com"
-                    className="font-medium text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700"
+                    className="inline-flex min-h-[44px] items-center break-all font-medium text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-earth-700 sm:inline sm:min-h-0 sm:break-normal"
                   >
                     privacy@ecostawi.com
                   </a>
@@ -529,14 +532,14 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
                   Telephone:{' '}
                   <a
                     href="tel:+254187449426"
-                    className="font-medium tabular-nums text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700"
+                    className="inline-flex min-h-[44px] items-center font-medium tabular-nums text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-earth-700 sm:inline sm:min-h-0"
                   >
                     +254 187 449426
                   </a>
                   {' / '}
                   <a
                     href="tel:+254187449427"
-                    className="font-medium tabular-nums text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700"
+                    className="inline-flex min-h-[44px] items-center font-medium tabular-nums text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-earth-700 sm:inline sm:min-h-0"
                   >
                     +254 187 449427
                   </a>
@@ -548,16 +551,16 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
                     href="https://maps.app.goo.gl/hVnXDX292Wv9PRnf7"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700"
+                    className="font-medium text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-earth-700"
                   >
                     Railways Court, Utawala, Nairobi. Next to Muungano Police Station.
                   </a>
                 </p>
-                <p>
+                <p className="break-words">
                   Website:{' '}
                   <a
                     href="https://ecostawi.com"
-                    className="font-medium text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700"
+                    className="inline-flex min-h-[44px] items-center break-all font-medium text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-earth-700 sm:inline sm:min-h-0 sm:break-normal"
                   >
                     https://ecostawi.com
                   </a>
@@ -568,10 +571,11 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
               </p>
             </section>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <Button
                 variant="primary"
                 size="md"
+                className="w-full sm:w-auto"
                 onClick={() => onNavigate('contact')}
               >
                 {PRIMARY_CTAS.discussProject}
@@ -579,6 +583,7 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
               <Button
                 variant="secondary"
                 size="md"
+                className="w-full sm:w-auto"
                 onClick={() => onNavigate('terms')}
               >
                 Terms of Use
@@ -586,11 +591,13 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
               <Button
                 variant="secondary"
                 size="md"
+                className="w-full sm:w-auto"
                 onClick={() => onNavigate('home')}
               >
                 Back to Home
               </Button>
             </div>
+          </div>
           </div>
         </div>
       </section>

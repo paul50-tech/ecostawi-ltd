@@ -1,10 +1,17 @@
-import type { ReactNode } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 export interface ScrollRevealProps {
   children: ReactNode;
+  /** Delay in seconds (kept subtle and capped to keep sequences crisp). */
   delay?: number;
   className?: string;
+}
+
+function getPrefersReducedMotion(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false;
+  }
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 export function ScrollReveal({
@@ -12,25 +19,55 @@ export function ScrollReveal({
   delay = 0,
   className = '',
 }: ScrollRevealProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState<boolean>(() => {
+    if (getPrefersReducedMotion()) return true;
+    return typeof IntersectionObserver === 'undefined';
+  });
 
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  useEffect(() => {
+    if (visible) return;
+    const node = ref.current;
+    if (!node) return;
+
+    const clampedDelayMs = Math.min(Math.max(Math.round(delay * 1000), 0), 280);
+    let timeoutId: number | undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry || !entry.isIntersecting) return;
+
+        observer.disconnect();
+        if (clampedDelayMs > 0) {
+          timeoutId = window.setTimeout(() => setVisible(true), clampedDelayMs);
+        } else {
+          setVisible(true);
+        }
+      },
+      {
+        rootMargin: '0px 0px -36px 0px',
+        threshold: 0.06,
+      },
+    );
+
+    observer.observe(node);
+
+    return () => {
+      observer.disconnect();
+      if (timeoutId !== undefined) {
+        window.clearTimeout(timeoutId);
+      }
+    };
+  }, [delay, visible]);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{
-        duration: 0.45,
-        delay,
-        ease: [0.16, 1, 0.3, 1],
-      }}
-      className={className}
+    <div
+      ref={ref}
+      data-visible={visible ? 'true' : 'false'}
+      className={`eco-reveal ${className}`}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

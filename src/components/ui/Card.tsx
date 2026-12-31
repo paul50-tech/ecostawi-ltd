@@ -53,7 +53,7 @@ export function StepCard({
     <Card tone={tone} className={`flex flex-col justify-between gap-5 ${className}`}>
       <div className="flex flex-col gap-3">
         <span
-          className="font-serif text-2xl font-medium tabular-nums text-terracotta-700"
+          className="font-sans text-xs font-semibold tracking-[0.06em] tabular-nums text-earth-700"
           aria-hidden="true"
         >
           {stepNumber}

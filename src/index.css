@@ -1,51 +1,55 @@
 @import "tailwindcss";
 
 @theme {
-  /* Typography */
+  /* Typography: one distinctive serif + one clean sans-serif */
   --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: var(--font-sans);
 
-  /* Brand & Palette Tokens */
-  --color-forest-950: #0a1f16;
-  --color-forest-900: #123325;
-  --color-forest-800: #1b4332;
-  --color-forest-700: #265842;
-  --color-leaf-600: #468428;
-  --color-forest-100: #e5ece8;
-  --color-forest-50: #f1f5f3;
+  /* Brand Greens (#085020 & #509820) + Accessible Companion Shades */
+  --color-forest-950: #062912;
+  --color-forest-900: #085020;
+  --color-forest-800: #0c6229;
+  --color-forest-700: #167636;
+  --color-forest-100: #e3ece5;
+  --color-forest-50: #eff4f0;
 
-  --color-canvas: #f8f6f1;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f0ece3;
-  --color-border-hairline: #ddd8cc;
-  --color-border-strong: #c5bfb0;
+  --color-leaf-700: #3a7216;
+  --color-leaf-600: #509820;
+  --color-leaf-300: #83c850;
 
-  --color-terracotta-700: #933e1c;
-  --color-terracotta-600: #b24d25;
-  --color-terracotta-500: #c85c30;
-  --color-terracotta-100: #f7e9e3;
+  /* Warm Off-White Surfaces & Stone Hairlines */
+  --color-canvas: #f7f5ef;
+  --color-surface: #fffdf9;
+  --color-surface-muted: #efebe1;
+  --color-border-hairline: #ddd7c9;
+  --color-border-strong: #c2bba9;
 
-  --color-amber-600: #b8731b;
-  --color-amber-100: #f8efe1;
+  /* One Earthy Accent (warm ochre/umber earth) */
+  --color-earth-700: #77461d;
+  --color-earth-600: #925521;
+  --color-earth-500: #ac6a30;
+  --color-earth-100: #f3e7d6;
 
-  --color-ink-900: #161d19;
-  --color-ink-700: #36413b;
-  --color-ink-500: #55625a;
+  /* Warm Charcoal Inks (WCAG AA on all warm off-white surfaces) */
+  --color-ink-900: #181c19;
+  --color-ink-700: #3a423c;
+  --color-ink-500: #566059;
 
-  --color-status-success: #1f5e3b;
-  --color-status-success-bg: #ebf4ee;
-  --color-status-error: #9e2a2b;
-  --color-status-error-bg: #faebeb;
+  /* Semantic Status Colours (WCAG AA) */
+  --color-status-success: #145c2c;
+  --color-status-success-bg: #e8f3eb;
+  --color-status-error: #982722;
+  --color-status-error-bg: #f9ebe9;
 
   /* Easing */
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
-  --space-section-sm: clamp(3rem, 5vw, 4.5rem);
-  --space-section-md: clamp(4rem, 7vw, 6.5rem);
-  --space-section-lg: clamp(5rem, 9vw, 8rem);
+  --space-section-sm: clamp(3.5rem, 5.5vw, 5rem);
+  --space-section-md: clamp(4.75rem, 8vw, 7.5rem);
+  --space-section-lg: clamp(6rem, 10vw, 9rem);
   --container-max: 78rem;
   --header-height: 4.5rem;
 }
@@ -63,19 +67,30 @@
   body {
     background-color: var(--color-canvas);
     color: var(--color-ink-900);
+    font-size: 1rem;
     line-height: 1.65;
     overflow-x: clip;
   }
 
-  h1, h2, h3, h4 {
+  h1, h2, h3 {
     font-family: var(--font-serif);
     color: var(--color-ink-900);
     text-wrap: balance;
     letter-spacing: -0.015em;
   }
 
+  h4 {
+    font-family: var(--font-sans);
+    color: var(--color-ink-900);
+    text-wrap: balance;
+  }
+
+  p, li {
+    text-wrap: pretty;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-terracotta-600);
+    outline: 2px solid var(--color-earth-600);
     outline-offset: 3px;
   }
 
@@ -86,8 +101,10 @@
 
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
     }
   }
 }
@@ -95,48 +112,53 @@
 /* Type Scale Utilities */
 .type-display {
   font-family: var(--font-serif);
-  font-size: clamp(2.375rem, 4.5vw, 3.75rem);
+  font-size: clamp(2rem, 4.4vw, 3.75rem);
   line-height: 1.08;
   font-weight: 500;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
 }
 
 .type-h1 {
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
   line-height: 1.12;
   font-weight: 500;
   letter-spacing: -0.018em;
+  text-wrap: balance;
 }
 
 .type-h2 {
   font-family: var(--font-serif);
-  font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+  font-size: clamp(1.625rem, 2.5vw, 2.25rem);
   line-height: 1.18;
   font-weight: 500;
   letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
 .type-h3 {
   font-family: var(--font-serif);
-  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
-  line-height: 1.25;
+  font-size: clamp(1.25rem, 1.75vw, 1.5rem);
+  line-height: 1.28;
   font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 .type-h4 {
   font-family: var(--font-sans);
   font-size: 1.0625rem;
-  line-height: 1.35;
+  line-height: 1.38;
   font-weight: 600;
   letter-spacing: -0.005em;
 }
 
 .type-lead {
   font-family: var(--font-sans);
-  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
-  line-height: 1.6;
+  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
+  line-height: 1.62;
   font-weight: 400;
+  max-width: 65ch;
 }
 
 .type-body {
@@ -161,6 +183,97 @@
   letter-spacing: 0.04em;
 }
 
+.eco-measure {
+  max-width: 65ch;
+}
+
+.eco-card-hover {
+  transition:
+    transform 260ms var(--ease-editorial),
+    border-color 200ms ease-out,
+    box-shadow 260ms var(--ease-editorial);
+}
+
+.eco-card-hover:hover,
+.eco-card-hover:focus-visible {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 20px 42px -22px rgba(6, 41, 18, 0.24);
+}
+
+.eco-card-hover:active {
+  transform: translate3d(0, -1px, 0);
+}
+
+/* Native Scroll-Reveal Utilities (GPU-composited, zero animation library) */
+.eco-reveal {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 460ms var(--ease-editorial),
+    transform 460ms var(--ease-editorial);
+  will-change: opacity, transform;
+}
+
+.eco-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+
+/* Subtle Menu & Drawer Entrance */
+@keyframes eco-menu-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-menu-in {
+  animation: eco-menu-in 180ms var(--ease-editorial) both;
+}
+
+/* Refined Animated Nav Link Underline */
+.eco-nav-link {
+  position: relative;
+}
+
+.eco-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--color-leaf-600);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms var(--ease-editorial);
+}
+
+.eco-nav-link[data-active="true"]::after,
+.eco-nav-link:hover::after,
+.eco-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.eco-nav-link:not([data-active="true"]):hover::after,
+.eco-nav-link:not([data-active="true"]):focus-visible::after {
+  background-color: var(--color-border-strong);
+}
+
 /* Reusable Layout Container */
 .eco-container {
   width: 100%;
@@ -180,3 +293,54 @@
 .eco-section-lg {
   padding-block: var(--space-section-lg);
 }
+
+/* Homepage Hero Visual Treatment */
+.type-hero-display {
+  font-family: var(--font-serif);
+  font-size: clamp(2.125rem, 5.1vw, 4.375rem);
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+  text-shadow: 0 2px 28px rgba(6, 41, 18, 0.38);
+}
+
+@keyframes hero-image-zoom {
+  from {
+    transform: scale3d(1, 1, 1);
+  }
+  to {
+    transform: scale3d(1.06, 1.06, 1);
+  }
+}
+
+.animate-hero-zoom {
+  animation: hero-image-zoom 16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: 62% 45%;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+@keyframes hero-content-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-rise {
+  animation: hero-content-rise 480ms var(--ease-editorial) both;
+}
+
+.animate-hero-rise-delay-1 {
+  animation: hero-content-rise 480ms var(--ease-editorial) 70ms both;
+}
+
+.animate-hero-rise-delay-2 {
+  animation: hero-content-rise 480ms var(--ease-editorial) 140ms both;
+}
+

@@ -268,18 +268,19 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
           imageAlt={headerMedia.alt}
           imageWidth={headerMedia.width}
           imageHeight={headerMedia.height}
-          scrim="left"
+          scrim="hero"
           rounded={false}
           noPadding
           priority
-          minHeightClass="min-h-[360px] md:min-h-[420px]"
+          minHeightClass="min-h-[400px] md:min-h-[480px]"
+          imageClassName={headerMedia.objectPositionClass}
         >
-          <div className="eco-container flex flex-1 flex-col justify-end py-12 sm:py-16 lg:py-20">
-            <div className="flex max-w-3xl flex-col gap-5">
+          <div className="eco-container flex flex-1 flex-col justify-end py-14 sm:py-20 lg:py-24">
+            <div className="flex max-w-[65ch] flex-col gap-5">
               <h1 className="type-display text-canvas">
                 Tell us what you are working on.
               </h1>
-              <p className="type-lead text-canvas/90">
+              <p className="type-lead text-canvas/92">
                 Share your environmental, climate, agriculture or community
                 development challenge. Our team will review your enquiry and
                 identify the most appropriate next step.
@@ -289,15 +290,15 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
         </ImageOverlay>
       </section>
 
-      {/* 2. Contact Details, Three Enquiry Paths & Contact Form */}
-      <section className="eco-section-md bg-surface-muted">
+      {/* 2. Contact Details, Three Enquiry Paths & Contact Form — 12-col aligned */}
+      <section className="eco-section-lg bg-canvas">
         <div className="eco-container">
-          <div className="mx-auto flex max-w-4xl flex-col gap-6">
-            <Card tone="surface" className="p-5 sm:p-6">
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+            <Card tone="surface" className="rounded-2xl p-6 shadow-[0_14px_38px_-26px_rgba(6,41,18,0.16)] sm:p-8 lg:col-span-4 lg:sticky lg:top-[104px]">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-1">
                 <div className="flex items-start gap-3">
                   <Mail
-                    className="mt-0.5 h-5 w-5 shrink-0 text-terracotta-700"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-earth-700"
                     aria-hidden="true"
                   />
                   <div className="flex flex-col gap-0.5">
@@ -306,7 +307,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                     </span>
                     <a
                       href="mailto:info@ecostawi.com"
-                      className="text-sm font-semibold text-forest-900 underline decoration-forest-900/30 underline-offset-4 hover:text-terracotta-700 hover:decoration-terracotta-700"
+                      className="inline-flex min-h-[44px] w-fit items-center break-all text-sm font-semibold text-forest-900 underline decoration-forest-900/30 underline-offset-4 hover:text-earth-700 hover:decoration-earth-700 sm:min-h-0 sm:break-normal"
                     >
                       info@ecostawi.com
                     </a>
@@ -315,7 +316,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
 
                 <div className="flex items-start gap-3">
                   <Phone
-                    className="mt-0.5 h-5 w-5 shrink-0 text-terracotta-700"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-earth-700"
                     aria-hidden="true"
                   />
                   <div className="flex flex-col gap-0.5">
@@ -325,13 +326,13 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                     <div className="flex flex-col gap-0.5">
                       <a
                         href="tel:+254187449426"
-                        className="w-fit text-sm font-semibold tabular-nums text-forest-900 underline decoration-forest-900/30 underline-offset-4 hover:text-terracotta-700 hover:decoration-terracotta-700"
+                        className="inline-flex min-h-[44px] w-fit items-center text-sm font-semibold tabular-nums text-forest-900 underline decoration-forest-900/30 underline-offset-4 hover:text-earth-700 hover:decoration-earth-700 sm:min-h-0"
                       >
                         +254 187 449426
                       </a>
                       <a
                         href="tel:+254187449427"
-                        className="w-fit text-sm font-semibold tabular-nums text-forest-900 underline decoration-forest-900/30 underline-offset-4 hover:text-terracotta-700 hover:decoration-terracotta-700"
+                        className="inline-flex min-h-[44px] w-fit items-center text-sm font-semibold tabular-nums text-forest-900 underline decoration-forest-900/30 underline-offset-4 hover:text-earth-700 hover:decoration-earth-700 sm:min-h-0"
                       >
                         +254 187 449427
                       </a>
@@ -341,7 +342,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
 
                 <div className="flex items-start gap-3">
                   <Inbox
-                    className="mt-0.5 h-5 w-5 shrink-0 text-terracotta-700"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-earth-700"
                     aria-hidden="true"
                   />
                   <div className="flex flex-col gap-0.5">
@@ -356,7 +357,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
 
                 <div className="flex items-start gap-3">
                   <MapPin
-                    className="mt-0.5 h-5 w-5 shrink-0 text-terracotta-700"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-earth-700"
                     aria-hidden="true"
                   />
                   <div className="flex flex-col gap-0.5">
@@ -367,7 +368,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                       href="https://maps.app.goo.gl/hVnXDX292Wv9PRnf7"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm font-semibold text-forest-900 underline decoration-forest-900/30 underline-offset-4 hover:text-terracotta-700 hover:decoration-terracotta-700"
+                      className="inline-flex min-h-[44px] items-center text-sm font-semibold leading-snug text-forest-900 underline decoration-forest-900/30 underline-offset-4 hover:text-earth-700 hover:decoration-earth-700 sm:min-h-0"
                     >
                       Railways Court, Utawala, Nairobi. Next to Muungano Police Station.
                     </a>
@@ -376,10 +377,11 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
               </div>
             </Card>
 
+            <div className="flex flex-col gap-6 lg:col-span-8">
             <div
               role="tablist"
               aria-label="Enquiry type"
-              className="grid grid-cols-1 gap-3 sm:grid-cols-3"
+              className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3"
             >
               {ENQUIRY_PATHS.map((pathOption, index) => {
                 const isSelected = activePath === pathOption.id;
@@ -400,16 +402,16 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                         selectEnquiryPath(ENQUIRY_PATHS[nextIndex].id);
                       }
                     }}
-                    className={`flex min-h-[52px] items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left transition-colors duration-150 sm:px-5 sm:py-4 cursor-pointer ${
+                    className={`flex min-h-[54px] items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] sm:px-5 sm:py-4 cursor-pointer ${
                       isSelected
-                        ? 'border-forest-900 bg-forest-900 text-canvas focus-visible:outline-amber-100'
-                        : 'border-border-hairline bg-surface text-ink-900 hover:border-border-strong'
+                        ? 'border-forest-900 bg-forest-900 text-canvas shadow-[0_10px_24px_-14px_rgba(6,41,18,0.45)] focus-visible:outline-earth-100'
+                        : 'border-border-hairline bg-surface text-ink-900 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[0_8px_20px_-16px_rgba(6,41,18,0.2)]'
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <span
-                        className={`font-mono text-xs font-medium tabular-nums ${
-                          isSelected ? 'text-amber-100' : 'text-terracotta-700'
+                        className={`font-sans text-xs font-semibold tracking-[0.06em] tabular-nums ${
+                          isSelected ? 'text-earth-100' : 'text-earth-700'
                         }`}
                         aria-hidden="true"
                       >
@@ -424,7 +426,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
               })}
             </div>
 
-            <Card tone="surface" className="p-6 sm:p-10">
+            <Card tone="surface" className="rounded-2xl p-6 shadow-[0_20px_52px_-28px_rgba(6,41,18,0.18)] sm:p-10">
               <div className="mb-8 flex flex-col gap-2 border-b border-border-hairline pb-6 sm:flex-row sm:items-baseline sm:justify-between">
                 <SectionHeader
                   as="h2"
@@ -433,7 +435,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('what-we-do')}
-                  className="text-sm font-semibold text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700 hover:decoration-terracotta-700 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex min-h-[44px] w-fit items-center text-sm font-semibold text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-earth-700 hover:decoration-earth-700 whitespace-normal sm:min-h-0 sm:whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Explore Our Services
                 </button>
@@ -459,7 +461,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                         connection and try again, or call{' '}
                         <a
                           href="tel:+254187449426"
-                          className="font-semibold text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700"
+                          className="font-semibold text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-earth-700"
                         >
                           +254 187 449426
                         </a>
@@ -678,7 +680,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                 </div>
 
                 {/* Row 7: Documents note */}
-                <p className="rounded-lg border border-border-hairline bg-canvas px-4 py-3.5 text-sm text-ink-700">
+                <p className="rounded-xl border border-border-hairline border-l-4 border-l-earth-500/70 bg-canvas px-4 py-3.5 text-sm leading-relaxed text-ink-700">
                   Have documents to share? We&apos;ll reply to your enquiry and
                   you can send them then.
                 </p>
@@ -690,8 +692,8 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                   required
                   error={errors.spamCheck}
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="relative flex-1 max-w-[180px]">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <div className="relative min-w-[130px] flex-1 max-w-[180px]">
                       <TextInput
                         id="contact-spam-check"
                         type="text"
@@ -706,7 +708,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                       type="button"
                       onClick={refreshChallenge}
                       aria-label="Generate a new verification question"
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-border-hairline bg-canvas px-3.5 text-xs font-medium text-ink-700 hover:border-border-strong hover:text-ink-900 cursor-pointer"
+                      className="inline-flex min-h-[46px] items-center gap-1.5 rounded-xl border border-border-strong/80 bg-canvas px-4 text-xs font-semibold text-ink-700 transition-colors duration-150 hover:border-forest-800/70 hover:bg-surface hover:text-forest-900 cursor-pointer"
                     >
                       <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>New check</span>
@@ -740,7 +742,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                               e.stopPropagation();
                               onNavigate('privacy');
                             }}
-                            className="font-semibold text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700 hover:decoration-terracotta-700"
+                            className="font-semibold text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-earth-700 hover:decoration-earth-700"
                           >
                             Privacy Policy
                           </a>{' '}
@@ -752,7 +754,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                               e.stopPropagation();
                               onNavigate('terms');
                             }}
-                            className="font-semibold text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700 hover:decoration-terracotta-700"
+                            className="font-semibold text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-earth-700 hover:decoration-earth-700"
                           >
                             Terms of Use
                           </a>
@@ -773,11 +775,12 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                   </div>
                 </FormField>
 
-                <div className="flex flex-wrap items-center gap-3 pt-2">
+                <div className="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
                   <Button
                     type="submit"
                     variant="primary"
                     size="lg"
+                    className="w-full sm:w-auto"
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? 'Sending...' : 'Submit Enquiry'}
@@ -787,6 +790,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
                       type="button"
                       variant="secondary"
                       size="lg"
+                      className="w-full sm:w-auto"
                       onClick={handleReset}
                     >
                       Submit Another Enquiry
@@ -800,6 +804,7 @@ export function ContactPage({ prefill, onNavigate }: ContactPageProps) {
               Our team will review your enquiry and identify the most appropriate
               next step.
             </p>
+            </div>
           </div>
         </div>
       </section>

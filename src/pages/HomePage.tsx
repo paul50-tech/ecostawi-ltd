@@ -2,7 +2,6 @@ import { ArrowRight } from 'lucide-react';
 import { MEDIA_ASSETS, type MediaAssetId } from '../data/media';
 import { getPathFromRoute, type RouteId } from '../data/navigation';
 import { Button, TextLink } from '../components/ui/Button';
-import { Card, StepCard } from '../components/ui/Card';
 import { ImageOverlay } from '../components/ui/ImageOverlay';
 import { ScrollReveal } from '../components/ui/ScrollReveal';
 import { SectionHeader } from '../components/ui/SectionHeader';
@@ -158,40 +157,54 @@ export function HomePage({ onNavigate }: HomePageProps) {
   return (
     <div>
       {/* 1. Full-Screen Hero */}
-      <section aria-label="Introduction" className="relative">
+      <section aria-label="Introduction" className="relative w-full">
         <ImageOverlay
           imageSrc={heroMedia.src}
           imageAlt={heroMedia.alt}
           imageWidth={heroMedia.width}
           imageHeight={heroMedia.height}
-          scrim="left"
+          scrim="hero"
           rounded={false}
           noPadding
           priority
-          minHeightClass="min-h-[calc(100svh-68px)]"
+          minHeightClass="min-h-[max(560px,calc(100svh-68px))] max-h-[960px]"
+          imageClassName={`${heroMedia.objectPositionClass} animate-hero-zoom`}
         >
-          <div className="eco-container flex flex-1 flex-col justify-end py-12 sm:py-16 lg:py-20">
-            <div className="flex max-w-3xl flex-col gap-6">
-              <h1 className="type-display text-canvas">
-                Practical Environmental Solutions. Intelligent Climate Action.
+          <div className="eco-container flex flex-1 flex-col justify-end pb-12 pt-28 sm:pb-16 sm:pt-32 lg:pb-20 lg:pt-36">
+            <div className="flex max-w-[1160px] flex-col gap-5 sm:gap-6">
+              <h1 className="type-hero-display animate-hero-rise text-canvas">
+                <span className="block text-balance">
+                  Practical Environmental Solutions.
+                </span>{' '}
+                <span className="block text-balance">
+                  Intelligent Climate Action.
+                </span>
               </h1>
-              <p className="type-lead max-w-2xl text-canvas/90">
+              <p className="type-lead animate-hero-rise-delay-1 max-w-[65ch] text-canvas/92 [text-shadow:0_1px_18px_rgba(6,41,18,0.45)]">
                 EcoStawi Ltd combines environmental expertise, climate-smart
                 agriculture, digital intelligence and community partnerships to
                 help institutions and communities deliver measurable outcomes for
                 nature and livelihoods.
               </p>
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="animate-hero-rise-delay-2 flex flex-col items-stretch gap-3.5 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 sm:pt-3">
                 <Button
-                  variant="on-dark"
-                  size="lg"
+                  variant="hero-primary"
+                  size="xl"
+                  className="w-full sm:w-auto"
+                  trailingIcon={
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  }
                   onClick={() => onNavigate('contact')}
                 >
                   Discuss a Project
                 </Button>
                 <Button
-                  variant="on-dark-secondary"
-                  size="lg"
+                  variant="hero-secondary"
+                  size="xl"
+                  className="w-full sm:w-auto"
                   onClick={() => onNavigate('what-we-do')}
                 >
                   Explore Our Services
@@ -203,41 +216,44 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* 2. Introductory Section */}
-      <section className="eco-section-md border-b border-border-hairline bg-canvas">
+      <section className="eco-section-lg bg-canvas">
         <div className="eco-container">
           <ScrollReveal>
-            <div className="max-w-3xl">
-              <p className="type-lead text-ink-700">
-                Nature, climate and livelihoods are connected. EcoStawi works
-                across that connection, helping clients assess environmental
-                challenges, design practical interventions, implement programmes
-                and track progress using reliable field information and
-                appropriate technology.
-              </p>
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+              <div className="lg:col-start-2 lg:col-span-9">
+                <p className="max-w-[56ch] font-serif text-[1.375rem] font-normal leading-[1.45] tracking-[-0.012em] text-forest-950 sm:text-[1.625rem] lg:text-[1.95rem]">
+                  Nature, climate and livelihoods are connected. EcoStawi works
+                  across that connection, helping clients assess environmental
+                  challenges, design practical interventions, implement programmes
+                  and track progress using reliable field information and
+                  appropriate technology.
+                </p>
+              </div>
             </div>
           </ScrollReveal>
         </div>
       </section>
 
       {/* Banner 1 */}
-      <div className="border-b border-border-hairline bg-forest-950">
-        <div className="relative h-[240px] w-full overflow-hidden sm:h-[340px] lg:h-[420px]">
+      <div className="bg-forest-950">
+        <div className="relative aspect-[16/9] w-full overflow-hidden sm:aspect-[21/9] sm:max-h-[580px]">
           <img
             src={bannerOneMedia.src}
             alt={bannerOneMedia.alt}
             width={bannerOneMedia.width}
             height={bannerOneMedia.height}
+            sizes="100vw"
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
-            className="h-full w-full object-cover"
+            className={`h-full w-full object-cover ${bannerOneMedia.objectPositionClass}`}
           />
         </div>
       </div>
 
       {/* 3. What We Do */}
-      <section className="eco-section-md border-b border-border-hairline bg-surface">
-        <div className="eco-container flex flex-col gap-12">
+      <section className="eco-section-lg bg-surface">
+        <div className="eco-container flex flex-col gap-14 lg:gap-16">
           <SectionHeader
             title="What we do"
             lead="We focus on seven connected areas: Nature Restoration & Environmental Conservation; Climate-Smart Agriculture; Climate Technology & Digital Intelligence; Carbon Markets, Climate Finance & Natural Capital; Biodiversity & Ecosystem Intelligence; Community Development & Green Enterprise; and climate resilience integrated across our work."
@@ -255,42 +271,45 @@ export function HomePage({ onNavigate }: HomePageProps) {
             divider
           />
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {SERVICE_PILLAR_CARDS.map((pillar, index) => {
               const media = MEDIA_ASSETS[pillar.imageId];
               return (
-                <ScrollReveal key={pillar.id} delay={index * 0.04}>
+                <ScrollReveal key={pillar.id} delay={index * 0.04} className="h-full">
                   <a
                     href={getPathFromRoute(pillar.id)}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(pillar.id);
                     }}
-                    className="group flex h-full flex-col overflow-hidden rounded-xl border border-border-hairline bg-canvas transition-colors duration-150 hover:border-border-strong"
+                    className="group eco-card-hover flex h-full flex-col overflow-hidden rounded-2xl border border-border-hairline bg-canvas hover:border-border-strong"
                   >
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-forest-900">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-forest-900">
                       <img
                         src={media.src}
                         alt={media.alt}
                         width={media.width}
                         height={media.height}
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                         loading="lazy"
                         decoding="async"
                         referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                        className={`h-full w-full object-cover ${media.objectPositionClass} transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]`}
                       />
                     </div>
-                    <div className="flex flex-1 flex-col justify-between gap-5 p-6">
-                      <h3 className="type-h3 text-ink-900 group-hover:text-forest-900">
+                    <div className="flex flex-1 flex-col justify-between gap-6 p-6 sm:p-7">
+                      <h3 className="type-h3 text-ink-900 transition-colors duration-150 group-hover:text-forest-900">
                         {pillar.title}
                       </h3>
-                      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest-900 group-hover:text-terracotta-700">
-                        <span>Explore Our Services</span>
-                        <ArrowRight
-                          className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
-                      </span>
+                      <div className="border-t border-border-hairline pt-4">
+                        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest-900 transition-colors duration-150 group-hover:text-earth-700">
+                          <span>Explore Our Services</span>
+                          <ArrowRight
+                            className="h-4 w-4 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </div>
                     </div>
                   </a>
                 </ScrollReveal>
@@ -298,7 +317,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             })}
           </div>
 
-          {/* Seventh Connected Area: Climate Resilience Integrated Across Work */}
+          {/* Seventh Connected Area: Image Left / Text Right */}
           <ScrollReveal>
             <a
               href={getPathFromRoute('what-we-do')}
@@ -306,52 +325,62 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 e.preventDefault();
                 onNavigate('what-we-do');
               }}
-              className="group grid grid-cols-1 overflow-hidden rounded-xl border border-border-hairline bg-canvas transition-colors duration-150 hover:border-border-strong lg:grid-cols-12"
+              className="group eco-card-hover grid grid-cols-1 items-stretch overflow-hidden rounded-2xl border border-border-hairline bg-canvas hover:border-border-strong lg:grid-cols-12"
             >
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-forest-900 lg:col-span-5 lg:aspect-auto lg:min-h-[260px]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-forest-900 lg:col-span-6 lg:aspect-auto lg:min-h-[340px]">
                 <img
                   src={resilienceMedia.src}
                   alt={resilienceMedia.alt}
                   width={resilienceMedia.width}
                   height={resilienceMedia.height}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                  className={`h-full w-full object-cover ${resilienceMedia.objectPositionClass} transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]`}
                 />
               </div>
-              <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:col-span-7 lg:p-10">
-                <h3 className="type-h2 text-ink-900 group-hover:text-forest-900">
+              <div className="flex flex-col justify-between gap-8 p-7 sm:p-10 lg:col-span-6 lg:p-12 xl:p-14">
+                <h3 className="type-h2 max-w-[18ch] text-ink-900 transition-colors duration-150 group-hover:text-forest-900">
                   Climate resilience integrated across our work
                 </h3>
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest-900 group-hover:text-terracotta-700">
-                  <span>Explore Our Services</span>
-                  <ArrowRight
-                    className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </span>
+                <div className="border-t border-border-hairline pt-5">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest-900 transition-colors duration-150 group-hover:text-earth-700">
+                    <span>Explore Our Services</span>
+                    <ArrowRight
+                      className="h-4 w-4 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </div>
               </div>
             </a>
           </ScrollReveal>
         </div>
       </section>
 
-      {/* 4. How We Work */}
-      <section className="eco-section-md border-b border-border-hairline bg-surface-muted">
-        <div className="eco-container flex flex-col gap-12">
-          <SectionHeader title="How we work" divider />
+      {/* 4. How We Work — Deep Green Contrast Band */}
+      <section className="eco-section-lg bg-forest-900 text-canvas">
+        <div className="eco-container flex flex-col gap-14">
+          <SectionHeader title="How we work" tone="dark" divider />
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {HOW_WE_WORK_STEPS.map((step, index) => (
               <ScrollReveal key={step.stepNumber} delay={index * 0.04}>
-                <StepCard
-                  stepNumber={step.stepNumber}
-                  title={step.title}
-                  description={step.description}
-                  tone="surface"
-                  className="h-full"
-                />
+                <div className="flex h-full flex-col justify-between gap-5 border-t border-canvas/25 pt-6">
+                  <div className="flex flex-col gap-3">
+                    <span
+                      className="font-sans text-xs font-semibold tracking-[0.06em] tabular-nums text-earth-100"
+                      aria-hidden="true"
+                    >
+                      {step.stepNumber}
+                    </span>
+                    <h3 className="type-h3 text-canvas">{step.title}</h3>
+                  </div>
+                  <p className="type-body max-w-[36ch] text-canvas/85">
+                    {step.description}
+                  </p>
+                </div>
               </ScrollReveal>
             ))}
           </div>
@@ -359,70 +388,70 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* Banner 2 */}
-      <div className="border-b border-border-hairline bg-forest-950">
-        <div className="relative h-[240px] w-full overflow-hidden sm:h-[340px] lg:h-[420px]">
+      <div className="bg-forest-950">
+        <div className="relative aspect-[16/9] w-full overflow-hidden sm:aspect-[21/9] sm:max-h-[580px]">
           <img
             src={bannerTwoMedia.src}
             alt={bannerTwoMedia.alt}
             width={bannerTwoMedia.width}
             height={bannerTwoMedia.height}
+            sizes="100vw"
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
-            className="h-full w-full object-cover"
+            className={`h-full w-full object-cover ${bannerTwoMedia.objectPositionClass}`}
           />
         </div>
       </div>
 
-      {/* 5. Why EcoStawi */}
-      <section className="eco-section-md border-b border-border-hairline bg-canvas">
-        <div className="eco-container flex flex-col gap-12">
-          <SectionHeader title="Why EcoStawi" divider />
+      {/* 5. Why EcoStawi — Asymmetric 12-Col Open Hairline List */}
+      <section className="eco-section-lg bg-canvas">
+        <div className="eco-container">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-4">
+              <div className="lg:sticky lg:top-[108px]">
+                <SectionHeader title="Why EcoStawi" />
+              </div>
+            </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
-            {WHY_ECOSTAWI_VALUES.map((item, index) => {
-              const spanClass = index < 3 ? 'lg:col-span-2' : 'lg:col-span-3';
-              return (
-                <ScrollReveal
-                  key={item.title}
-                  delay={index * 0.04}
-                  className={spanClass}
-                >
-                  <Card
-                    tone="surface"
-                    className="flex h-full flex-col justify-between gap-4"
-                  >
-                    <h3 className="type-h3 text-forest-900">{item.title}</h3>
-                    <p className="type-body text-ink-700">{item.description}</p>
-                  </Card>
-                </ScrollReveal>
-              );
-            })}
+            <div className="lg:col-span-8">
+              <div className="border-b border-border-strong/70">
+                {WHY_ECOSTAWI_VALUES.map((item, index) => (
+                  <ScrollReveal key={item.title} delay={index * 0.04}>
+                    <div className="grid grid-cols-1 gap-2.5 border-t border-border-strong/70 py-7 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:py-8">
+                      <h3 className="type-h3 text-forest-900 sm:col-span-4">
+                        {item.title}
+                      </h3>
+                      <p className="type-body max-w-[58ch] text-ink-700 sm:col-span-8">
+                        {item.description}
+                      </p>
+                    </div>
+                  </ScrollReveal>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 6. Who We Work With */}
-      <section className="eco-section-md border-b border-border-hairline bg-surface">
-        <div className="eco-container flex flex-col gap-12">
-          <SectionHeader title="Who we work with" divider />
+      {/* 6. Who We Work With — Reversed Surface Hairline Interactive Rows */}
+      <section className="eco-section-lg bg-surface">
+        <div className="eco-container">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-4">
+              <div className="lg:sticky lg:top-[108px]">
+                <SectionHeader title="Who we work with" />
+              </div>
+            </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
-            {STAKEHOLDER_GROUPS.map((group, index) => {
-              const spanClass = index < 3 ? 'lg:col-span-2' : 'lg:col-span-3';
-              return (
-                <ScrollReveal
-                  key={group.title}
-                  delay={index * 0.04}
-                  className={spanClass}
-                >
-                  <Card
-                    tone="muted"
-                    interactive
-                    className="flex h-full flex-col justify-between gap-6"
-                  >
-                    <h3 className="type-h3 text-ink-900">{group.title}</h3>
-                    <div className="border-t border-border-hairline pt-4">
+            <div className="lg:col-span-8">
+              <div className="border-b border-border-strong/70">
+                {STAKEHOLDER_GROUPS.map((group, index) => (
+                  <ScrollReveal key={group.title} delay={index * 0.04}>
+                    <div className="group flex flex-col gap-2 border-t border-border-strong/70 py-6 transition-colors duration-150 hover:bg-canvas sm:-mx-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:rounded-lg sm:px-4 sm:py-7">
+                      <h3 className="type-h3 text-ink-900 transition-colors duration-150 group-hover:text-forest-900">
+                        {group.title}
+                      </h3>
                       <TextLink
                         href={getPathFromRoute('contact')}
                         onClick={(e) => {
@@ -436,10 +465,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                         {group.actionLabel}
                       </TextLink>
                     </div>
-                  </Card>
-                </ScrollReveal>
-              );
-            })}
+                  </ScrollReveal>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -451,13 +480,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
           imageAlt={closingMedia.alt}
           imageWidth={closingMedia.width}
           imageHeight={closingMedia.height}
-          scrim="full"
+          scrim="hero"
           rounded={false}
           noPadding
-          minHeightClass="min-h-[420px] md:min-h-[480px]"
+          minHeightClass="min-h-[460px] md:min-h-[540px]"
+          imageClassName={closingMedia.objectPositionClass}
         >
-          <div className="eco-container flex flex-1 flex-col items-start justify-center py-14 sm:py-20">
-            <div className="flex max-w-2xl flex-col gap-5">
+          <div className="eco-container flex flex-1 flex-col items-start justify-end py-16 sm:py-20 lg:justify-center lg:py-24">
+            <div className="flex max-w-[65ch] flex-col gap-5">
               <h2 className="type-h1 text-canvas">
                 Have an environmental, climate or sustainable agriculture
                 challenge?
@@ -465,10 +495,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <p className="type-lead text-canvas/90">
                 Let’s explore a practical way forward.
               </p>
-              <div className="pt-2">
+              <div className="pt-3">
                 <Button
-                  variant="on-dark"
-                  size="lg"
+                  variant="hero-primary"
+                  size="xl"
+                  className="w-full sm:w-auto"
+                  trailingIcon={
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  }
                   onClick={() => onNavigate('contact')}
                 >
                   Start a Conversation

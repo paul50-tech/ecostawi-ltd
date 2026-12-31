@@ -28,7 +28,7 @@ export function SectionHeader({
     as === 'h1' ? 'type-h1' : as === 'h2' ? 'type-h2' : 'type-h3';
 
   const isCenter = align === 'center';
-  const kickerColor = tone === 'dark' ? 'text-amber-100' : 'text-terracotta-700';
+  const kickerColor = tone === 'dark' ? 'text-earth-100' : 'text-earth-700';
   const titleColor = tone === 'dark' ? 'text-canvas' : 'text-ink-900';
   const leadColor = tone === 'dark' ? 'text-canvas/85' : 'text-ink-700';
   const dividerColor =
@@ -42,7 +42,7 @@ export function SectionHeader({
         isCenter ? 'mx-auto max-w-2xl text-center' : 'flex flex-col gap-4 md:flex-row md:items-end md:justify-between'
       } ${className}`}
     >
-      <div className={`flex flex-col gap-3 ${isCenter ? 'items-center' : 'max-w-2xl'}`}>
+      <div className={`flex flex-col gap-3 ${isCenter ? 'items-center' : 'max-w-[65ch]'}`}>
         {kicker && <p className={`type-kicker ${kickerColor}`}>{kicker}</p>}
         <HeadingTag className={`${headingScale} ${titleColor}`}>{title}</HeadingTag>
         {lead && <p className={`type-lead ${leadColor}`}>{lead}</p>}

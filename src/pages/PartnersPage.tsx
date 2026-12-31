@@ -200,18 +200,19 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
           imageAlt={headerMedia.alt}
           imageWidth={headerMedia.width}
           imageHeight={headerMedia.height}
-          scrim="left"
+          scrim="hero"
           rounded={false}
           noPadding
           priority
-          minHeightClass="min-h-[420px] md:min-h-[500px]"
+          minHeightClass="min-h-[460px] md:min-h-[560px]"
+          imageClassName={headerMedia.objectPositionClass}
         >
-          <div className="eco-container flex flex-1 flex-col justify-end py-12 sm:py-16 lg:py-20">
-            <div className="flex max-w-3xl flex-col gap-6">
+          <div className="eco-container flex flex-1 flex-col justify-end py-14 sm:py-20 lg:py-24">
+            <div className="flex max-w-[65ch] flex-col gap-6">
               <h1 className="type-display text-canvas">
                 Better outcomes through the right partnerships.
               </h1>
-              <p className="type-lead text-canvas/90">
+              <p className="type-lead text-canvas/92">
                 EcoStawi works with clients and specialist partners to bring the
                 right expertise, technology and local knowledge to each
                 assignment. We welcome collaboration with public institutions,
@@ -219,13 +220,19 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
                 institutions, technical experts, technology providers, farmer
                 organisations and community enterprises.
               </p>
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Button variant="on-dark" size="lg" onClick={scrollToPartnerForm}>
+              <div className="flex flex-col items-stretch gap-3.5 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+                <Button
+                  variant="hero-primary"
+                  size="xl"
+                  className="w-full sm:w-auto"
+                  onClick={scrollToPartnerForm}
+                >
                   {PRIMARY_CTAS.partnerWithUs}
                 </Button>
                 <Button
-                  variant="on-dark-secondary"
-                  size="lg"
+                  variant="hero-secondary"
+                  size="xl"
+                  className="w-full sm:w-auto"
                   onClick={() =>
                     onNavigate('contact', {
                       enquiryIntent: PRIMARY_CTAS.requestConsultation,
@@ -240,60 +247,59 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
         </ImageOverlay>
       </section>
 
-      {/* 2. Seven Partnership Areas (Icon Cards) */}
-      <section className="eco-section-md border-b border-border-hairline bg-surface">
-        <div className="eco-container flex flex-col gap-10">
-          <SectionHeader title="Partnership areas" divider />
+      {/* 2. Seven Partnership Areas — White Asymmetric Hairline Grid */}
+      <section className="eco-section-lg bg-surface">
+        <div className="eco-container">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-4">
+              <div className="lg:sticky lg:top-[108px]">
+                <SectionHeader title="Partnership areas" />
+              </div>
+            </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
-            {PARTNERSHIP_AREAS.map((area, index) => {
-              const Icon = area.icon;
-              const colSpan = index < 4 ? 'lg:col-span-3' : 'lg:col-span-4';
-
-              return (
-                <ScrollReveal
-                  key={area.id}
-                  delay={index * 0.04}
-                  className={colSpan}
-                >
-                  <Card
-                    tone="muted"
-                    className="flex h-full flex-col justify-between gap-6 p-6 sm:p-7"
-                  >
-                    <div
-                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-border-hairline bg-surface text-forest-900"
-                      aria-hidden="true"
-                    >
-                      <Icon className="h-5 w-5 stroke-[1.75]" />
-                    </div>
-                    <h2 className="type-h3 text-ink-900">{area.title}</h2>
-                  </Card>
-                </ScrollReveal>
-              );
-            })}
+            <div className="lg:col-span-8">
+              <div className="grid grid-cols-1 gap-x-10 sm:grid-cols-2">
+                {PARTNERSHIP_AREAS.map((area, index) => {
+                  const Icon = area.icon;
+                  return (
+                    <ScrollReveal key={area.id} delay={index * 0.04}>
+                      <div className="flex items-center gap-4 border-t border-border-strong/70 py-6 sm:py-7">
+                        <div
+                          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-hairline bg-canvas text-forest-900"
+                          aria-hidden="true"
+                        >
+                          <Icon className="h-5 w-5 stroke-[1.75]" />
+                        </div>
+                        <h2 className="type-h3 text-ink-900">{area.title}</h2>
+                      </div>
+                    </ScrollReveal>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Who We Work With List */}
-      <section className="eco-section-md border-b border-border-hairline bg-surface-muted">
-        <div className="eco-container flex flex-col gap-10">
-          <SectionHeader title="Who we work with" divider />
+      {/* 3. Who We Work With List — Deep green 3x3 Balanced Grid */}
+      <section className="eco-section-lg bg-forest-900 text-canvas">
+        <div className="eco-container flex flex-col gap-12">
+          <SectionHeader title="Who we work with" tone="dark" divider />
 
           <ScrollReveal>
-            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-x-10 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
               {PARTNER_TYPES.map((partnerType, index) => (
                 <li
                   key={partnerType}
-                  className="flex items-baseline gap-4 rounded-xl border border-border-hairline bg-surface px-6 py-5"
+                  className="flex items-baseline gap-4 border-t border-canvas/25 py-6"
                 >
                   <span
-                    className="font-mono text-xs font-medium tabular-nums text-terracotta-700"
+                    className="font-sans text-xs font-semibold tracking-[0.06em] tabular-nums text-earth-100"
                     aria-hidden="true"
                   >
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <span className="type-h4 text-ink-900">{partnerType}</span>
+                  <span className="type-h4 text-canvas">{partnerType}</span>
                 </li>
               ))}
             </ul>
@@ -301,8 +307,8 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
         </div>
       </section>
 
-      {/* 4. Short Partner Enquiry Form */}
-      <section id="partner-enquiry" className="eco-section-md bg-canvas">
+      {/* 4. Short Partner Enquiry Form — Off-white */}
+      <section id="partner-enquiry" className="eco-section-lg bg-canvas">
         <div className="eco-container">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="flex flex-col gap-6 lg:col-span-5">
@@ -326,7 +332,7 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
             </div>
 
             <div className="lg:col-span-7">
-              <Card tone="surface">
+              <Card tone="surface" className="rounded-2xl p-6 shadow-[0_20px_52px_-28px_rgba(6,41,18,0.18)] sm:p-10">
                 <form
                   noValidate
                   onSubmit={handleSubmit}
@@ -351,7 +357,7 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
                           connection and try again, or call{' '}
                           <a
                             href="tel:+254187449426"
-                            className="font-semibold text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-terracotta-700"
+                            className="font-semibold text-forest-900 underline decoration-forest-900/35 underline-offset-4 hover:text-earth-700"
                           >
                             +254 187 449426
                           </a>
@@ -459,11 +465,12 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
                     />
                   </FormField>
 
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <div className="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
                     <Button
                       type="submit"
                       variant="primary"
                       size="md"
+                      className="w-full sm:w-auto"
                       disabled={isSubmitting}
                     >
                       {isSubmitting ? 'Sending...' : PRIMARY_CTAS.partnerWithUs}
@@ -473,6 +480,7 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
                         type="button"
                         variant="secondary"
                         size="md"
+                        className="w-full sm:w-auto"
                         onClick={handleReset}
                       >
                         Submit Another Enquiry
